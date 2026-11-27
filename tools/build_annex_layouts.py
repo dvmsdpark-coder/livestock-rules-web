@@ -291,10 +291,12 @@ def materialise_cells(layout,number,doc,page):
    if not target.exists():crop.save(target,'WEBP',quality=90,method=4)
    cell['crop']={'path':path,'width':crop.width,'height':crop.height};crop.close()
 
-def build():
- listing=json.loads(subprocess.check_output([os.environ.get('NODE_BINARY','node'),'tools/list-annex-layouts.mjs'],cwd=ROOT));output={'schema':1,'documents':{}};stats=Counter()
+def build(document_id=None):
+ listing=json.loads(subprocess.check_output([os.environ.get('NODE_BINARY','node'),'tools/list-annex-layouts.mjs'],cwd=ROOT));output=json.loads((ROOT/'site/data/annex-layouts.json').read_text(encoding='utf8'))if document_id else {'schema':1,'documents':{}};stats=Counter()
  for entry in listing:
-  doc=entry['doc'];source=ROOT/'site'/doc['pdf']
+  doc=entry['doc']
+  if document_id and doc['id']!=document_id:continue
+  source=ROOT/'site'/doc['pdf']
   if hashlib.sha256(source.read_bytes()).hexdigest()!=doc['sha256']:raise ValueError('PDF hash mismatch')
   pages={};drawings=DRAWINGS.get(doc['sha256'],set());numbers=sorted(set(n for a in entry['annexes'] for n in range(a['part']['page'],a['endPage']+1)))
   with pdfplumber.open(source) as pdf:
@@ -321,4 +323,6 @@ def build():
   output['documents'][doc['id']]={'source_sha256':doc['sha256'],'pages':pages}
  target=ROOT/'site/data/annex-layouts.json';target.write_text(json.dumps(output,ensure_ascii=False,separators=(',',':')),encoding='utf-8');print('Annex layouts:',dict(stats),flush=True)
  return output
-if __name__=='__main__':build()
+if __name__=='__main__':
+ import sys
+ build(sys.argv[1]if len(sys.argv)>1 else None)

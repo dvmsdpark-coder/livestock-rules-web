@@ -1,9 +1,16 @@
 import sys,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
-from sop_visuals import with_caption,prose_raster,division_index
+from sop_visuals import with_caption,prose_raster,division_index,fingerprint
 
 class VisualRegions(unittest.TestCase):
+    def test_valid_encoded_images_survive_unsupported_four_bit_predictor(self):
+        from pdfminer.pdfexceptions import PDFValueError
+        import hashlib
+        class Stream:
+            def get_data(self):raise PDFValueError("Unsupported `bitspercomponent': 4")
+            def get_rawdata(self):return b'original-encoded-image'
+        self.assertEqual(fingerprint({'stream':Stream()}),hashlib.sha256(b'original-encoded-image').hexdigest())
     def test_attachment_contents_divisions_are_not_figures(self):
         self.assertTrue(division_index('별 지\n1. 신고서\n2. 현지조사표'))
         self.assertTrue(division_index('310\n별 표 / 별 지\n1. 용구\n2. 신고서'))

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-10-24T02:57:41.623300+00:00",
+  "generated_at": "2026-11-27T00:00:00+09:00",
   "documents": [
     {
       "id": "284b2b92-ae1b-4c2b-a943-225fca48578e",
@@ -459,7 +459,7 @@
       "disease": "ASF",
       "version": "2024년 12월 배포본",
       "from": "2024-12-09",
-      "to": null,
+      "to": "2026-11-27",
       "pages": 281,
       "sha256": "8ca92a9774fa4ca4af353140f4fed9741297780d189aeadd5ac72e26153fec4a",
       "pdf": "pdf/7b763e5d-e1f8-5711-aedc-19ec89ab044f.pdf",
@@ -566,6 +566,62 @@
       ],
       "data_sha256": "eeca3bb524a4c882bc0d14a971d902013d6ac8be31ac9df3fb3a5a2a6f6bc495",
       "data_bytes": 144473
+    },
+    {
+      "id": "c1dd53c7-b8fd-532c-ad8b-766f91b551f5",
+      "family": "lsd-notice",
+      "title": "럼피스킨병 방역실시요령",
+      "type": "고시",
+      "disease": "럼피스킨",
+      "version": "농림축산식품부고시 제2026-108호",
+      "sha256": "6ebb42db6d70427e00956e5be35b5234c6f4db30681e2b9866b226dddf0223d3",
+      "pdf": "pdf/c1dd53c7-b8fd-532c-ad8b-766f91b551f5.pdf",
+      "data": "data/c1dd53c7-b8fd-532c-ad8b-766f91b551f5.json",
+      "pages": 15,
+      "to": null,
+      "from": "2026-11-13",
+      "data_sha256": "69c6241d9efc30d0101d2cae26e3f47e80221d381090a0c49072b77e180b833d",
+      "data_bytes": 150246,
+      "article_titles": [
+        "목적",
+        "정의",
+        "적용 범위",
+        "럼피스킨 예찰",
+        "가축의 소유자등의 방역 의무 등",
+        "의심축 발생 시 조치",
+        "의사환축 발생 시 조치",
+        "임의 병성감정 등 금지",
+        "상황전파",
+        "이동제한 등 조치",
+        "환축 등에 대한 조치",
+        "살처분 등 조치",
+        "역학조사",
+        "소독 등 조치",
+        "백신접종",
+        "이동제한 해제 등",
+        "축사 외 장소에서 발생 시 조치",
+        "가축의 재사육",
+        "재검토기한"
+      ]
+    },
+    {
+      "id": "7dc76236-f9e7-537f-b510-f5b91be082c9",
+      "family": "asf-sop",
+      "title": "아프리카돼지열병 긴급행동지침(SOP)",
+      "type": "SOP",
+      "disease": "ASF",
+      "version": "2026년 11월 배포본",
+      "sha256": "2ada5224781efbfb57df26fe9f4ac72549e951c21c8da4d4e338c1a33d195554",
+      "pdf": "pdf/7dc76236-f9e7-537f-b510-f5b91be082c9.pdf",
+      "data": "data/7dc76236-f9e7-537f-b510-f5b91be082c9.json",
+      "pages": 286,
+      "to": null,
+      "from": "2026-11-27",
+      "date_note": "표지 2026년 11월. 제공일 2026-11-27을 조회용 기준일로 사용하며 공식 시행일은 미확인입니다.",
+      "data_sha256": "7505b9563c29a6ff8ebd4b0db6a1e1531f67e3d5b2b6e18fcf376697bc13130e",
+      "data_bytes": 1491118,
+      "article_titles": [],
+      "native_annexes": true
     }
   ]
 }

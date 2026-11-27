@@ -132,6 +132,18 @@
         "data_sha256": "eeca3bb524a4c882bc0d14a971d902013d6ac8be31ac9df3fb3a5a2a6f6bc495",
         "from": "2026-06-02"
       }
+    },
+    {
+      "family": "lsd-notice",
+      "title": "럼피스킨병 방역실시요령",
+      "type": "고시",
+      "disease": "럼피스킨",
+      "baseline": {
+        "id": "c1dd53c7-b8fd-532c-ad8b-766f91b551f5",
+        "sha256": "6ebb42db6d70427e00956e5be35b5234c6f4db30681e2b9866b226dddf0223d3",
+        "data_sha256": "69c6241d9efc30d0101d2cae26e3f47e80221d381090a0c49072b77e180b833d",
+        "from": "2026-11-13"
+      }
     }
   ],
   "baseline_as_of": "2026-10-24"

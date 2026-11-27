@@ -7,12 +7,14 @@ from sop_visuals import analyse
 from pdf_geometry import render_box,pixel_box
 
 ROOT=Path(__file__).resolve().parents[1]
-def build():
+def build(document_id=None):
     listing=json.loads(subprocess.check_output([os.environ.get('NODE_BINARY','node'),'tools/list-preview-pages.mjs'],cwd=ROOT))
-    output={'schema':1,'documents':{}}
+    output=json.loads((ROOT/'site/data/page-previews.json').read_text(encoding='utf8'))if document_id else {'schema':1,'documents':{}}
     count=total=0
     for entry in listing:
-        doc=entry['doc'];source=ROOT/'site'/doc['pdf']
+        doc=entry['doc'];
+        if document_id and doc['id']!=document_id:continue
+        source=ROOT/'site'/doc['pdf']
         if hashlib.sha256(source.read_bytes()).hexdigest()!=doc['sha256']:raise ValueError('PDF hash mismatch: '+doc['title'])
         pages={};document=pdf.PdfDocument(str(source));geometry=pdfplumber.open(source)
         analysis={}
@@ -71,4 +73,6 @@ def build():
     target=ROOT/'site/data/page-previews.json';temporary=target.with_suffix('.pending')
     temporary.write_text(json.dumps(output,ensure_ascii=False,separators=(',',':')),encoding='utf-8');os.replace(temporary,target)
     print(f'{count} pages; {total/1024/1024:.2f} MiB; average {total/max(1,count)/1024:.1f} KiB',flush=True)
-if __name__=='__main__':build()
+if __name__=='__main__':
+ import sys
+ build(sys.argv[1]if len(sys.argv)>1 else None)

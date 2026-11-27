@@ -1,9 +1,9 @@
-import {resolveLegalReferences} from './legal-references.js?v=20261028-1';
-import {normalizeQuestion} from './question.js?v=20261026-1';
-import {annexExcerpt} from './annex-excerpts.js?v=20261026-1';
-import {annexReferences} from './annexes.js?v=20261028-1';
+import {resolveLegalReferences} from './legal-references.js?v=20261127-1';
+import {normalizeQuestion} from './question.js?v=20261127-1';
+import {annexExcerpt} from './annex-excerpts.js?v=20261127-1';
+import {annexReferences} from './annexes.js?v=20261127-1';
 // Source-only presentation and internal legal references. No generated legal text.
-import {activeArticles} from './provisions.js?v=20261026-1';
+import {activeArticles} from './provisions.js?v=20261127-1';
 const squash=s=>s.replace(/\s+/gu,'');
 const clean=s=>s.replace(/[\sㆍ·]/gu,'');
 const circled='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';

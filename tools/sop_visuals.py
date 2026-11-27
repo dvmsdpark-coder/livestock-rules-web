@@ -3,10 +3,20 @@ import hashlib,json,re
 from collections import Counter
 from pathlib import Path
 import pdfplumber
+from pdfminer.pdfexceptions import PDFValueError
 from page_furniture import page_candidates,confirmed_furniture
 
 def fingerprint(image):
-    return hashlib.sha256(image['stream'].get_data()).hexdigest()
+    stream=image['stream']
+    try:data=stream.get_data()
+    except (ValueError,NotImplementedError,PDFValueError) as error:
+        # Some valid 4-bit PNG predictors cannot be decoded by pdfminer.
+        # Fingerprinting the immutable encoded stream still identifies repeated
+        # decorations; PDFium remains responsible for rendering the image.
+        if not isinstance(error,(PDFValueError,NotImplementedError)):raise
+        data=stream.get_rawdata()
+        if data is None:raise
+    return hashlib.sha256(data).hexdigest()
 def box(obj):return (obj['x0'],obj['top'],obj['x1'],obj['bottom'])
 def area(b):return max(0,b[2]-b[0])*max(0,b[3]-b[1])
 def union(boxes):return (min(b[0] for b in boxes),min(b[1] for b in boxes),max(b[2] for b in boxes),max(b[3] for b in boxes))

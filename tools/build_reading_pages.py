@@ -89,6 +89,7 @@ def build(document_id=None):
  structure_source=(ROOT/'site/assets/sop-structure.js').read_text(encoding='utf8');structure=json.loads(structure_source.split('=',1)[1].rstrip(';\n'));manifest=json.loads((ROOT/'site/data/manifest.json').read_text(encoding='utf8'));previews=json.loads((ROOT/'site/data/page-previews.json').read_text(encoding='utf8'));output=json.loads((ROOT/'site/data/reading-pages.json').read_text(encoding='utf8'))if document_id else {'schema':1,'documents':{}};stats=Counter()
  for doc in manifest['documents']:
   if document_id and doc['id']!=document_id:continue
+  profile_path=ROOT/'maintenance/profiles'/(doc['sha256']+'.json');profile=json.loads(profile_path.read_text(encoding='utf8'))if profile_path.exists()else {}
   source=ROOT/'site'/doc['pdf'];assert hashlib.sha256(source.read_bytes()).hexdigest()==doc['sha256'];pages={};candidates=[];sidebars=Counter();index=json.loads((ROOT/'site'/doc['data']).read_text(encoding='utf8'))
   with pdfplumber.open(source)as pdf:
    for n,p in enumerate(pdf.pages,1):
@@ -100,6 +101,7 @@ def build(document_id=None):
    confirmed=confirmed_furniture(candidates)
    for n,p in enumerate(pdf.pages,1):
     excluded=[];boxes=[r['box']for r in confirmed.get(str(n),[])]
+    if profile.get('running_header_band'):boxes.append([0,0,p.width,profile['running_header_band']])
     side=[c for c in p.chars if c['x0']>p.width*.88 and c['bottom']<p.height*.86];key=compact(''.join(c['text']for c in side))
     if sidebars[key]>=3 and side:boxes.append(union([[c['x0'],c['top'],c['x1'],c['bottom']]for c in side]))
     # A repeated footer title and its printed number form a single margin band.
@@ -113,7 +115,9 @@ def build(document_id=None):
     # Text alone is sufficient for law/notice article spacing restoration.
     if doc['type']=='SOP':
      kept_ids={id(c)for c in kept};proxy=p.filter(lambda obj:obj.get('object_type')!='char' or id(obj)in kept_ids);proxy.annex_images=[im for im in p.images if .015*p.width*p.height<im['width']*im['height']<.85*p.width*p.height and im['width']>p.width*.1 and im['height']>p.height*.08];regions=[]
+     if n in profile.get('text_grid_pages',[]):proxy.annex_images=[]
      for t in proxy.find_tables():
+      if n in profile.get('exclude_reading_tables',[])and t.bbox[1]<150 and t.bbox[3]-t.bbox[1]<90:continue
       if len(t.rows)<2 or len(t.columns)<2 or (t.bbox[2]-t.bbox[0])*(t.bbox[3]-t.bbox[1])<p.width*p.height*.018:continue
       block=source_table(proxy,t)
       if block:regions.append({'box':list(t.bbox),'kind':'table','block':block})
@@ -121,6 +125,7 @@ def build(document_id=None):
      raw_index=index['pages'][n-1]['text'];page['divider']=info.get('kind')=='divider' or bool(divider_heading(raw_index,doc['title']))
      visual_boxes=[v['source_box']for v in info.get('visuals',[])] if info.get('mode')=='crop' else [[b[i]*(p.width if i%2==0 else p.height)for i in range(4)]for b in info.get('visual_bounds',[])]
      for box in visual_boxes:
+      if n in profile.get('exclude_reading_tables',[])and box[1]<150 and box[3]-box[1]<90:continue
       def overlap(b):return max(0,min(b[2],box[2])-max(b[0],box[0]))*max(0,min(b[3],box[3])-max(b[1],box[1]))
       if any(overlap(r['box'])>min((box[2]-box[0])*(box[3]-box[1]),(r['box'][2]-r['box'][0])*(r['box'][3]-r['box'][1]))*.5 for r in regions):continue
       # Keep mixed-page prose outside a complete diagram/table region. A

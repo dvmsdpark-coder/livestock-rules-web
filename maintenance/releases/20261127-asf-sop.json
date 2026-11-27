@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "id": "20261127-asf-sop",
+  "family": "asf-sop",
+  "from": "2026-11-27",
+  "after_sha256": "2ada5224781efbfb57df26fe9f4ac72549e951c21c8da4d4e338c1a33d195554",
+  "checks_passed": true,
+  "reviewed_at": "2026-11-27",
+  "source_review": "제공 PDF 표지, 목차, 조문과 실제 별표·별지 범위 및 인용 대상 대조. 과거 원문·색인 보존.",
+  "date_note": "표지 2026년 11월. 제공일 2026-11-27을 조회용 기준일로 사용하며 공식 시행일은 미확인입니다.",
+  "new_document": false
+}

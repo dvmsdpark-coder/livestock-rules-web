@@ -79,7 +79,15 @@ def suggested_profile(pages, title, source_hash):
         text=page['text_content'];matches=list(ANNEX.finditer(text))
         return len(matches)>=2 and all(len(m.group())<180 and not text[m.end():(matches[i+1].start() if i+1<len(matches) else len(text))].strip() for i,m in enumerate(matches))
     annex_pages=[p for p in raw if not attachment_list(p)]
-    candidates = parse_annexes(annex_pages, title)
+    parsed = parse_annexes(annex_pages, title)
+    candidates=[]
+    for candidate in parsed:
+        previous=candidates[-1]if candidates else None
+        # A repeated label or wrapped self-reference inside the same attachment
+        # does not start a second attachment with overlapping physical pages.
+        if previous and candidate['section_kind']==previous['section_kind'] and candidate['number']==previous['number'] and candidate['parts'][0]['page']<=previous['parts'][-1]['page']:
+            previous['parts'].extend(candidate['parts'])
+        else:candidates.append(candidate)
     return {'schema':1, 'source_sha256':source_hash,
         'page_kinds':{str(p['page']):('figure' if len(re.sub(r'\s','',p['text']))<30 else 'body') for p in pages},
         'annexes':[{'kind':a['section_kind'], 'number':list(a['number']), 'heading':re.split(r'(?<!\d)\d+\.(?!\d)',a['heading'],maxsplit=1)[0].strip()[:100],

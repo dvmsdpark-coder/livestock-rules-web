@@ -1,11 +1,11 @@
-import {literalSubjects,satisfiesSubjects} from './query-contract.js?v=20261026-1';
-import {normalizeQuestion,unmappedNouns} from './question.js?v=20261026-1';
-import {classificationRequest,classificationSources} from './classification.js?v=20261026-1';
+import {literalSubjects,satisfiesSubjects} from './query-contract.js?v=20261127-1';
+import {normalizeQuestion,unmappedNouns} from './question.js?v=20261127-1';
+import {classificationRequest,classificationSources} from './classification.js?v=20261127-1';
 // Browser and Node share this deterministic, model-free search implementation.
-import {activeArticles,searchableChunk} from './provisions.js?v=20261026-1';
-import {legalUnits} from './evidence.js?v=20261026-1';
-import {actualAnnexes,annexReferences} from './annexes.js?v=20261026-1';
-import {retrieve,concepts} from './retrieval.js?v=20261026-1';
+import {activeArticles,searchableChunk} from './provisions.js?v=20261127-1';
+import {legalUnits} from './evidence.js?v=20261127-1';
+import {actualAnnexes,annexReferences} from './annexes.js?v=20261127-1';
+import {retrieve,concepts} from './retrieval.js?v=20261127-1';
 const compact=s=>s.replace(/[\s“”"「」『』·ㆍ]/gu,'').replace(/[?？.]+$/u,'');
 const normalize=s=>s.replace(/\s+/gu,' ').trim();
 const stop=new Set(['구제역','FMD','ASF','HPAI','가축','경우','발생','규정','관련','대한','대하여','어떻게','무엇','언제','어디','해야','하나요','되나요','알려','주세요','합니까','인가요','방법','종류','분류','목록','리스트','유형','구분','항목','알려주세요','알려줘','설명해주세요','보여주세요','말해주세요']);
@@ -52,9 +52,9 @@ const messages={classification:'질문한 대상의 분류·목록을 원문에�
  related:'관련 단어가 포함된 원문 후보입니다. 질문에 대한 확정적인 답변은 아니며 해당 PDF의 전후 맥락을 확인하세요.'};
 export function search(corpus,question,filters,catalog=corpus.map(c=>c.doc)){
  const query=normalizeQuestion(question),canonicalQuery=/사람|인체|인간|식물/u.test(query)?query:query.replace(/법정\s*가축\s*전염병|가축\s*법정\s*전염병|법정\s*전염병/gu,'가축전염병'),q=compact(canonicalQuery),term=definitionTerm(canonicalQuery);
- const named=[['구제역',/구제역|\bFMD\b/iu],['ASF',/아프리카\s*돼지\s*열병|\bASF\b/iu],['고병원성AI',/조류\s*인플루엔자|조류독감|고병원성\s*AI|\bHPAI\b|\bAI\b/iu]].filter(([,pattern])=>pattern.test(query)).map(([d])=>d);
+ const named=[['구제역',/구제역|\bFMD\b/iu],['ASF',/아프리카\s*돼지\s*열병|\bASF\b/iu],['럼피스킨',/럼피\s*스킨(?:병)?|\bLSD\b/iu],['고병원성AI',/조류\s*인플루엔자|조류독감|고병원성\s*AI|\bHPAI\b|\bAI\b/iu]].filter(([,pattern])=>pattern.test(query)).map(([d])=>d);
  if(named.length>1)return {mode:'related',results:[],message:'서로 다른 질병의 기준을 합쳐 제시하지 않습니다. 질병별로 나누어 검색해주세요.'};
- const target=named[0]||(['구제역','ASF','고병원성AI'].includes(filters.disease)?filters.disease:null);
+ const target=named[0]||(['구제역','ASF','고병원성AI','럼피스킨'].includes(filters.disease)?filters.disease:null);
  if(named.length&&!['전체','공통',target].includes(filters.disease))return {mode:'related',results:[],message:'질문과 선택한 질병이 다릅니다. 검색 범위를 확인하세요.'};
  const entries=corpus.filter(({doc})=>eligible(doc,filters)&&(!target||doc.disease==='공통'||doc.disease===target)).sort((a,b)=>(priorities[a.doc.type]??9)-(priorities[b.doc.type]??9));
  if(!target&&/방역지역|방역구역|방역대(?!책|본부)|이동제한.*(?:해제|풀리)|재입식|다시(?:키우|키워|사육)/u.test(q))return {mode:'related',results:[],message:'질병별 적용 기준이 다릅니다. 질문에 질병명을 넣거나 질병을 선택해주세요.'};

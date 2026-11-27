@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "id": "20261127-lsd-notice",
+  "family": "lsd-notice",
+  "from": "2026-11-13",
+  "after_sha256": "6ebb42db6d70427e00956e5be35b5234c6f4db30681e2b9866b226dddf0223d3",
+  "checks_passed": true,
+  "reviewed_at": "2026-11-27",
+  "source_review": "제공 PDF 표지, 목차, 조문과 실제 별표·별지 범위 및 인용 대상 대조. 과거 원문·색인 보존.",
+  "date_note": "PDF 본문 시행일 확인",
+  "new_document": true
+}

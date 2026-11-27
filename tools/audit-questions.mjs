@@ -1,6 +1,6 @@
 import path from 'node:path';
 import fs from 'node:fs';import {pathToFileURL,fileURLToPath} from 'node:url';
-import {corpus,defaults,fixtures} from './evaluate.mjs';import {search} from '../site/assets/search.js';import {presentResults} from '../site/assets/evidence.js';
+import {corpus,defaults,fixtures,revision,headingKey} from './evaluate.mjs';import {search} from '../site/assets/search.js';import {presentResults} from '../site/assets/evidence.js';
 const read=name=>JSON.parse(fs.readFileSync(new URL('../tests/fixtures/'+name,import.meta.url)));
 const spaced=q=>q.replace(/가축방역관|예방접종|이동제한|방역대|축산차량|출입기록|생계안정|소득안정|역학조사|가축전염병|법정전염병|발생농장|재입식|야생조류/gu,w=>w.slice(0,2)+' '+w.slice(2));
 const variants=q=>[q,spaced(q),'  '+q.replace(/\s/gu,'  ')+'  ','안녕하세요. '+q+' 알려주세요'];
@@ -11,11 +11,11 @@ export function auditQuestions(){
   const {result,groups}=run(q,f.filters),rank=groups.slice(0,6).findIndex(g=>g.docType===f.expected.type&&g.disease===f.expected.disease&&g.articleNumber===f.expected.article);
   cases.push({id:f.id+'-'+i,category:'source-recall',question:q,expected:f.expected,pass:rank>=0,rank:rank+1,mode:result.mode});
  }
- for(const f of read('sop-questions.json'))for(const [i,q] of variants(f.question).entries()){
-  const {groups}=run(q,{type:'SOP'});cases.push({id:'sop-'+f.id+'-'+i,category:'sop-source',question:q,pass:groups.some(g=>g.primary&&g.disease===f.disease&&g.heading===f.heading&&g.parts.some(p=>p.page===f.page))});
+ for(const f of read('sop-questions.json').map(revision))for(const [i,q] of variants(f.question).entries()){
+  const {groups}=run(q,{type:'SOP'});cases.push({id:'sop-'+f.id+'-'+i,category:'sop-source',question:q,pass:groups.some(g=>g.primary&&g.disease===f.disease&&headingKey(g.heading)===headingKey(f.heading)&&g.parts.some(p=>p.page===f.page))});
  }
  for(const f of read('sop-precision.json'))for(const [i,q] of variants(f.question).entries()){
-  const primary=run(q,{type:'SOP'}).groups.filter(g=>g.primary);cases.push({id:'noise-'+f.id+'-'+i,category:'sop-noise',question:q,pass:primary.length>0&&primary.every(g=>f.allowed.includes(g.heading))});
+  const primary=run(q,{type:'SOP'}).groups.filter(g=>g.primary);cases.push({id:'noise-'+f.id+'-'+i,category:'sop-noise',question:q,pass:primary.length>0&&primary.every(g=>f.allowed.some(h=>headingKey(h)===headingKey(g.heading)))});
  }
  const expectations=[
   ['가축 방역관의 업무를 알려주세요','법률','제7조',3],['가축 방역사의 역할','법률','제8조',2],

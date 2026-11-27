@@ -32,28 +32,52 @@
     "question": "ASF 야생멧돼지 방역",
     "disease": "ASF",
     "page": 173,
-    "heading": "20. 야생멧돼지에서 검출 시 방역조치"
+    "heading": "20. 야생멧돼지에서 검출 시 방역조치",
+    "revisions": [
+      {
+        "source_sha256": "2ada5224781efbfb57df26fe9f4ac72549e951c21c8da4d4e338c1a33d195554",
+        "page": 194
+      }
+    ]
   },
   {
     "id": "feed-asf",
     "question": "ASF 사료 공급 요령",
     "disease": "ASF",
     "page": 159,
-    "heading": "16. 사료 공급 요령"
+    "heading": "16. 사료 공급 요령",
+    "revisions": [
+      {
+        "source_sha256": "2ada5224781efbfb57df26fe9f4ac72549e951c21c8da4d4e338c1a33d195554",
+        "page": 181
+      }
+    ]
   },
   {
     "id": "manure-asf",
     "question": "ASF 가축분뇨 처리",
     "disease": "ASF",
     "page": 165,
-    "heading": "17. 가축분뇨 처리요령"
+    "heading": "17. 가축분뇨 처리요령",
+    "revisions": [
+      {
+        "source_sha256": "2ada5224781efbfb57df26fe9f4ac72549e951c21c8da4d4e338c1a33d195554",
+        "page": 186
+      }
+    ]
   },
   {
     "id": "restock-asf",
     "question": "ASF 살처분 농장 재입식 요령",
     "disease": "ASF",
     "page": 170,
-    "heading": "19. 살처분 농장의 가축 재입식 요령"
+    "heading": "19. 살처분 농장의 가축 재입식 요령",
+    "revisions": [
+      {
+        "source_sha256": "2ada5224781efbfb57df26fe9f4ac72549e951c21c8da4d4e338c1a33d195554",
+        "page": 191
+      }
+    ]
   },
   {
     "id": "sample-fmd",

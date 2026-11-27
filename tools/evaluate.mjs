@@ -10,19 +10,21 @@ export const manifest=JSON.parse(fs.readFileSync(new URL('data/manifest.json',si
 export const corpus=manifest.documents.map(doc=>({doc,index:JSON.parse(fs.readFileSync(new URL(doc.data,site))),asOf:process.env.LIVESTOCK_AS_OF||'2026-10-24'})).filter(e=>eligible(e.doc,{asOf:process.env.LIVESTOCK_AS_OF||'2026-10-24',type:'전체',disease:'전체'}));
 export const defaults={asOf:process.env.LIVESTOCK_AS_OF||'2026-10-24',disease:'전체',type:'전체'};
 export const fixtures=JSON.parse(fs.readFileSync(new URL('tests/fixtures/questions.json',root)));
+export const headingKey=s=>s.replace(/^([0-9]+)\./u,'$1').replace(/\s/gu,'');
+export const revision=f=>({...f,...f.revisions?.find(r=>corpus.some(e=>e.doc.sha256===r.source_sha256))});
 export function evaluate(){
  const natural=fixtures.map(f=>{
   const result=search(corpus,f.question,{...defaults,...f.filters}),view=presentResults(corpus,result,f.question);
   const found=view.groups.filter(g=>g.articleNumber),expected=g=>g.docType===f.expected.type&&g.disease===f.expected.disease&&g.articleNumber===f.expected.article;
   return {id:f.id,question:f.question,expected:f.expected,mode:result.mode,terms:result.diagnostics?.terms||[],hitInSix:found.slice(0,6).some(expected),visibleHit:found.some(g=>g.primary&&expected(g)),top:found.slice(0,6).map(g=>({type:g.docType,disease:g.disease,article:g.articleNumber,primary:g.primary}))};
  });
- const precisionCases=JSON.parse(fs.readFileSync(new URL('tests/fixtures/sop-precision.json',root))).map(f=>{
+ const precisionCases=JSON.parse(fs.readFileSync(new URL('tests/fixtures/sop-precision.json',root))).map(revision).map(f=>{
   const r=search(corpus,f.question,{...defaults,type:'SOP'}),v=presentResults(corpus,r,f.question),primary=v.groups.filter(g=>g.primary);
-  return {...f,pass:primary.length>0&&primary.every(g=>f.allowed.includes(g.heading)),visible:primary.map(g=>g.heading)};
+  return {...f,pass:primary.length>0&&primary.every(g=>f.allowed.some(h=>headingKey(h)===headingKey(g.heading))),visible:primary.map(g=>g.heading)};
  });
- const sopCases=JSON.parse(fs.readFileSync(new URL('tests/fixtures/sop-questions.json',root))).map(f=>{
+ const sopCases=JSON.parse(fs.readFileSync(new URL('tests/fixtures/sop-questions.json',root))).map(revision).map(f=>{
   const r=search(corpus,f.question,{...defaults,type:'SOP'}),v=presentResults(corpus,r,f.question);
-  const hit=v.groups.find(g=>g.heading===f.heading&&g.disease===f.disease&&g.parts.some(p=>p.page===f.page));
+  const hit=v.groups.find(g=>headingKey(g.heading)===headingKey(f.heading)&&g.disease===f.disease&&g.parts.some(p=>p.page===f.page));
   return {...f,hit:Boolean(hit),visibleHit:Boolean(hit?.primary),pages:hit?[...new Set(hit.parts.map(p=>p.page))]:[]};
  });
  const sopCoverage=corpus.filter(e=>e.doc.type==='SOP').map(e=>({document:e.doc.id,title:e.doc.title,sections:sopIndex(e).sections.length,units:sopIndex(e).sections.reduce((n,s)=>n+s.units.length,0),pages:[...new Set(sopIndex(e).sections.flatMap(s=>s.parts.map(p=>p.page)))].length}));
