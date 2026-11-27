@@ -106,6 +106,8 @@ def build(document_id=None):
     if sidebars[key]>=3 and side:boxes.append(union([[c['x0'],c['top'],c['x1'],c['bottom']]for c in side]))
     # A repeated footer title and its printed number form a single margin band.
     bottom=[c for c in p.chars if c['top']>p.height*.86];raw=compact(''.join(c['text']for c in bottom));title=compact(doc['title'])
+    if profile.get('running_footer_title'):
+     boxes.extend(l['box']for l in lines(p.chars)if l['box'][1]>p.height*.9 and compact(l['text']).lstrip('0123456789')==title)
     rest=raw.replace(title,'').replace('⚫','')
     if title in raw and rest.isdigit() and len(rest)<=4 and bottom:boxes.append(union([[c['x0'],c['top'],c['x1'],c['bottom']]for c in bottom]))
     kept=[]

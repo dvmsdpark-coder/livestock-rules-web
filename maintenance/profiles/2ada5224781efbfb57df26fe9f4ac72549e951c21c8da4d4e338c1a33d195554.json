@@ -548,5 +548,6 @@
     29,
     53
   ],
-  "running_header_band": 70
+  "running_header_band": 70,
+  "running_footer_title": true
 }

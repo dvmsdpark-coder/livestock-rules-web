@@ -61,5 +61,12 @@ class ReadingPages(unittest.TestCase):
   tables=[b for b in self.page('3d9',33)['blocks']if b['kind']=='table'];self.assertEqual([t['columns']for t in tables],[2,2]);self.assertEqual([len(t['rows'])for t in tables],[4,4]);self.assertIn('농장외부',re.sub(r'\s+','',''.join(c['text']for r in tables[0]['rows']for c in r)))
  def test_late_vertical_sidebar_is_not_body(self):
   p=self.page('de2',51);self.assertNotIn('미',[l['text'].strip()for l in p['lines']]);self.assertIn('미',p['excluded'])
+ def test_november_asf_equipment_tables_match_items_to_quantities(self):
+  for n,rows in [(210,28),(211,25),(215,31),(216,6)]:
+   tables=[b for b in self.page('7dc',n)['blocks']if b['kind']=='table'];self.assertEqual(len(tables),1,n);self.assertEqual(len(tables[0]['rows']),rows,n)
+  table=next(b for b in self.page('7dc',215)['blocks']if b['kind']=='table');pairs=[tuple(c['text']for c in row[:2])for row in table['rows']];self.assertIn(('소독약','20리터'),pairs);self.assertIn(('고무장갑','10조'),pairs)
+ def test_november_asf_running_titles_do_not_become_body_provisions(self):
+  for n in [204,206,208]:
+   p=self.page('7dc',n);self.assertFalse(any('아프리카돼지열병 긴급행동지침(SOP)'==l['text'].strip()for l in p['lines']),n);self.assertIn('긴급행동지침(SOP)',p['excluded'])
 if __name__=='__main__':unittest.main()
 
