@@ -118,7 +118,14 @@ def build(document_id=None):
     if doc['type']=='SOP':
      kept_ids={id(c)for c in kept};proxy=p.filter(lambda obj:obj.get('object_type')!='char' or id(obj)in kept_ids);proxy.annex_images=[im for im in p.images if .015*p.width*p.height<im['width']*im['height']<.85*p.width*p.height and im['width']>p.width*.1 and im['height']>p.height*.08];regions=[]
      if n in profile.get('text_grid_pages',[]):proxy.annex_images=[]
+     # Source-reviewed bounds close open outside rules; all internal rules,
+     # empty quantity cells and native characters remain from this PDF.
+     for box in profile.get('reading_table_bounds',{}).get(str(n),[]):
+      for t in proxy.crop(box).find_tables({'explicit_vertical_lines':[box[0],box[2]]}):
+       block=source_table(proxy,t)
+       if block:regions.append({'box':list(t.bbox),'kind':'table','block':block})
      for t in proxy.find_tables():
+      if any(all(abs(a-b)<1 for a,b in zip(t.bbox,r['box']))or (r['box'][0]<=t.bbox[0]and r['box'][1]<=t.bbox[1]and r['box'][2]>=t.bbox[2]and r['box'][3]>=t.bbox[3])for r in regions):continue
       if n in profile.get('exclude_reading_tables',[])and t.bbox[1]<150 and t.bbox[3]-t.bbox[1]<90:continue
       if len(t.rows)<2 or len(t.columns)<2 or (t.bbox[2]-t.bbox[0])*(t.bbox[3]-t.bbox[1])<p.width*p.height*.018:continue
       block=source_table(proxy,t)

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "status": "applied",
+  "id": "20261202-hpai-sop",
+  "applied_at": "2026-12-02T14:11:02.204017+00:00",
+  "family": "hpai-sop",
+  "before_sha256": "a2b814c1053b54f9e772628e60f5dee7abe2e841b3ae69efedc026a6d5a9995d",
+  "after_sha256": "f4cd333d605a58c86c4cfceeb98682db24dd97595d1b696e70d0a4f821f7be29",
+  "from": "2026-11-30",
+  "checks_passed": true,
+  "review": {
+    "metadata": "표지의 고시번호와 시행일 대조. SOP는 파일명 기준일과 공식 시행일 구분.",
+    "boundaries": "표지·목차·장 간지 및 별지 목차 제외, 실제 별표·서식 범위 대조",
+    "conditions": "변경 조문 및 SOP 소독·이동제한·재입식 절차와 새 표 원문 대조"
+  }
+}

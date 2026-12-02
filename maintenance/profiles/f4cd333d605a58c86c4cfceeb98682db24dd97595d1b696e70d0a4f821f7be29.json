@@ -1,0 +1,884 @@
+{
+  "schema": 1,
+  "source_sha256": "f4cd333d605a58c86c4cfceeb98682db24dd97595d1b696e70d0a4f821f7be29",
+  "page_kinds": {
+    "1": "body",
+    "2": "figure",
+    "3": "body",
+    "4": "body",
+    "5": "body",
+    "6": "body",
+    "7": "figure",
+    "8": "body",
+    "9": "body",
+    "10": "body",
+    "11": "body",
+    "12": "body",
+    "13": "body",
+    "14": "body",
+    "15": "body",
+    "16": "body",
+    "17": "body",
+    "18": "body",
+    "19": "body",
+    "20": "figure",
+    "21": "body",
+    "22": "body",
+    "23": "body",
+    "24": "body",
+    "25": "body",
+    "26": "body",
+    "27": "body",
+    "28": "body",
+    "29": "body",
+    "30": "body",
+    "31": "body",
+    "32": "body",
+    "33": "body",
+    "34": "body",
+    "35": "body",
+    "36": "body",
+    "37": "body",
+    "38": "body",
+    "39": "body",
+    "40": "body",
+    "41": "body",
+    "42": "body",
+    "43": "body",
+    "44": "body",
+    "45": "body",
+    "46": "body",
+    "47": "body",
+    "48": "body",
+    "49": "body",
+    "50": "body",
+    "51": "body",
+    "52": "body",
+    "53": "body",
+    "54": "body",
+    "55": "body",
+    "56": "body",
+    "57": "body",
+    "58": "body",
+    "59": "body",
+    "60": "body",
+    "61": "body",
+    "62": "body",
+    "63": "body",
+    "64": "body",
+    "65": "body",
+    "66": "body",
+    "67": "body",
+    "68": "body",
+    "69": "body",
+    "70": "body",
+    "71": "body",
+    "72": "body",
+    "73": "body",
+    "74": "body",
+    "75": "body",
+    "76": "body",
+    "77": "body",
+    "78": "body",
+    "79": "body",
+    "80": "body",
+    "81": "body",
+    "82": "body",
+    "83": "body",
+    "84": "body",
+    "85": "body",
+    "86": "body",
+    "87": "body",
+    "88": "body",
+    "89": "body",
+    "90": "body",
+    "91": "body",
+    "92": "body",
+    "93": "body",
+    "94": "body",
+    "95": "body",
+    "96": "body",
+    "97": "body",
+    "98": "body",
+    "99": "body",
+    "100": "body",
+    "101": "body",
+    "102": "body",
+    "103": "body",
+    "104": "body",
+    "105": "body",
+    "106": "body",
+    "107": "body",
+    "108": "body",
+    "109": "body",
+    "110": "body",
+    "111": "body",
+    "112": "body",
+    "113": "body",
+    "114": "body",
+    "115": "body",
+    "116": "body",
+    "117": "body",
+    "118": "body",
+    "119": "body",
+    "120": "body",
+    "121": "body",
+    "122": "body",
+    "123": "body",
+    "124": "body",
+    "125": "body",
+    "126": "body",
+    "127": "body",
+    "128": "body",
+    "129": "body",
+    "130": "body",
+    "131": "body",
+    "132": "body",
+    "133": "body",
+    "134": "body",
+    "135": "body",
+    "136": "body",
+    "137": "body",
+    "138": "body",
+    "139": "body",
+    "140": "body",
+    "141": "body",
+    "142": "body",
+    "143": "body",
+    "144": "body",
+    "145": "body",
+    "146": "body",
+    "147": "body",
+    "148": "body",
+    "149": "body",
+    "150": "body",
+    "151": "body",
+    "152": "body",
+    "153": "body",
+    "154": "body",
+    "155": "body",
+    "156": "body",
+    "157": "body",
+    "158": "body",
+    "159": "body",
+    "160": "body",
+    "161": "body",
+    "162": "body",
+    "163": "body",
+    "164": "body",
+    "165": "body",
+    "166": "body",
+    "167": "body",
+    "168": "body",
+    "169": "body",
+    "170": "body",
+    "171": "body",
+    "172": "body",
+    "173": "body",
+    "174": "body",
+    "175": "body",
+    "176": "body",
+    "177": "body",
+    "178": "body",
+    "179": "body",
+    "180": "body",
+    "181": "body",
+    "182": "body",
+    "183": "body",
+    "184": "body",
+    "185": "body",
+    "186": "body",
+    "187": "body",
+    "188": "body",
+    "189": "body",
+    "190": "body",
+    "191": "figure",
+    "192": "body",
+    "193": "table",
+    "194": "table",
+    "195": "table",
+    "196": "table",
+    "197": "table",
+    "198": "table",
+    "199": "table",
+    "200": "table",
+    "201": "table",
+    "202": "table",
+    "203": "table",
+    "204": "table",
+    "205": "table",
+    "206": "table",
+    "207": "table",
+    "208": "table",
+    "209": "table",
+    "210": "table",
+    "211": "table",
+    "212": "table",
+    "213": "table",
+    "214": "table",
+    "215": "table",
+    "216": "table",
+    "217": "table",
+    "218": "table",
+    "219": "table",
+    "220": "table",
+    "221": "table",
+    "222": "table",
+    "223": "table",
+    "224": "table",
+    "225": "table",
+    "226": "table",
+    "227": "table",
+    "228": "table",
+    "229": "table",
+    "230": "table",
+    "231": "table",
+    "232": "table",
+    "233": "table",
+    "234": "table",
+    "235": "table",
+    "236": "table",
+    "237": "table",
+    "238": "table",
+    "239": "table",
+    "240": "table",
+    "241": "table",
+    "242": "table",
+    "243": "table",
+    "244": "table",
+    "245": "table",
+    "246": "table",
+    "247": "table",
+    "248": "table",
+    "249": "table",
+    "250": "table",
+    "251": "table",
+    "252": "table",
+    "253": "table",
+    "254": "table",
+    "255": "table",
+    "256": "table",
+    "257": "table",
+    "258": "table",
+    "259": "table",
+    "260": "table",
+    "261": "table",
+    "262": "table",
+    "263": "table",
+    "264": "table",
+    "265": "table",
+    "266": "table",
+    "267": "table",
+    "268": "table",
+    "269": "table",
+    "270": "table",
+    "271": "table",
+    "272": "table",
+    "273": "table",
+    "274": "table",
+    "275": "table",
+    "276": "table",
+    "277": "table",
+    "278": "table",
+    "279": "table",
+    "280": "table",
+    "281": "table",
+    "282": "table",
+    "283": "table",
+    "284": "table",
+    "285": "table",
+    "286": "table",
+    "287": "table",
+    "288": "table",
+    "289": "table",
+    "290": "table",
+    "291": "table",
+    "292": "table",
+    "293": "table",
+    "294": "table",
+    "295": "table",
+    "296": "table",
+    "297": "table",
+    "298": "table",
+    "299": "table",
+    "300": "table",
+    "301": "table",
+    "302": "table",
+    "303": "table",
+    "304": "table",
+    "305": "table",
+    "306": "table",
+    "307": "table",
+    "308": "table",
+    "309": "table",
+    "310": "table",
+    "311": "table",
+    "312": "table",
+    "313": "table",
+    "314": "table",
+    "315": "table",
+    "316": "table",
+    "317": "table",
+    "318": "body",
+    "319": "form",
+    "320": "form",
+    "321": "form",
+    "322": "form",
+    "323": "form",
+    "324": "form",
+    "325": "form",
+    "326": "form",
+    "327": "form",
+    "328": "form",
+    "329": "form",
+    "330": "form",
+    "331": "form",
+    "332": "form",
+    "333": "form",
+    "334": "form",
+    "335": "form",
+    "336": "form",
+    "337": "form",
+    "338": "form",
+    "339": "form",
+    "340": "form"
+  },
+  "annexes": [
+    {
+      "kind": "table",
+      "number": [
+        "1",
+        null
+      ],
+      "heading": "[별표 1] · 초기검진 시 긴급방역용 용구",
+      "start": 193,
+      "end": 193,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "2",
+        null
+      ],
+      "heading": "[별표 2] · 검사시료채취 준비물",
+      "start": 194,
+      "end": 194,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "3",
+        null
+      ],
+      "heading": "[별표 3] · 의심축 및 의사환축 발생농장 시료채취, 송부 및 진단 요령",
+      "start": 195,
+      "end": 199,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "4",
+        null
+      ],
+      "heading": "[별표 4] · AI 발생농장에 대한 환경시료 채취요령",
+      "start": 200,
+      "end": 203,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "5",
+        null
+      ],
+      "heading": "[별표 5] · 기동방역기구의 구성 및 운영요령",
+      "start": 204,
+      "end": 210,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "6",
+        null
+      ],
+      "heading": "[별표 6] · 초동방역팀 운영요령",
+      "start": 211,
+      "end": 213,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "7",
+        null
+      ],
+      "heading": "[별표 7] · 출입금지 표지판",
+      "start": 214,
+      "end": 214,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "8",
+        null
+      ],
+      "heading": "[별표 8] · 긴급방역용 용구",
+      "start": 215,
+      "end": 215,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "9",
+        null
+      ],
+      "heading": "[별표 9] · 역학조사 관련농장 등의 방역조치",
+      "start": 216,
+      "end": 220,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "10",
+        null
+      ],
+      "heading": "[별표 10] · 조류인플루엔자 전화예찰 요령",
+      "start": 221,
+      "end": 221,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "11",
+        null
+      ],
+      "heading": "[별표 11] · 살처분 및 사체 처리요령",
+      "start": 222,
+      "end": 278,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "12",
+        null
+      ],
+      "heading": "[별표 12] · 축사 청소･세척·소독 프로그램",
+      "start": 279,
+      "end": 280,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "13",
+        null
+      ],
+      "heading": "[별표 13] · 특별방역대책기간 중 가금농장 등 출입통제 조치(행정명령 등)",
+      "start": 281,
+      "end": 288,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "14",
+        null
+      ],
+      "heading": "[별표 14] · 특별방역대책기간 중 가금농장에서 준수해야 할 방역기준(공고)",
+      "start": 289,
+      "end": 291,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "15",
+        null
+      ],
+      "heading": "[별표 15] · 소독제별 특성 및 사용요령",
+      "start": 292,
+      "end": 293,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "16",
+        null
+      ],
+      "heading": "[별표 16] · 오리농장 분뇨 처리요령",
+      "start": 294,
+      "end": 295,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "17",
+        null
+      ],
+      "heading": "[별표 17] · 가금농장 통제초소 근무요령",
+      "start": 296,
+      "end": 297,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "18",
+        null
+      ],
+      "heading": "[별표 18] · 이동통제초소 및 거점소독시설 설치요령",
+      "start": 298,
+      "end": 305,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "19",
+        null
+      ],
+      "heading": "[별표 19] · 조류인플루엔자 발생농장 등 입식시험 단계별 조치사항",
+      "start": 306,
+      "end": 308,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "20",
+        null
+      ],
+      "heading": "[별표 20] · 살처분 등 참여자 예방교육 및 심리지원요령",
+      "start": 309,
+      "end": 312,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "21",
+        null
+      ],
+      "heading": "[별표 21] · 방역수칙 준수 서약서",
+      "start": 313,
+      "end": 313,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "22",
+        null
+      ],
+      "heading": "[별표 22] · 도축장에서 고병원성 조류인플루엔자 검출 시 폐쇄조치 해제절차",
+      "start": 314,
+      "end": 315,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "23",
+        null
+      ],
+      "heading": "[별표 23] · 가금농장 알 상차장소 방역관리 요령",
+      "start": 316,
+      "end": 317,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "1",
+        null
+      ],
+      "heading": "[별지 제1호서식] · 조류인플루엔자 의사환축발생신고서",
+      "start": 319,
+      "end": 319,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "2",
+        null
+      ],
+      "heading": "[별지 제2호서식] · 현 지 조 사 표",
+      "start": 320,
+      "end": 320,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "3",
+        null
+      ],
+      "heading": "[별지 제3호서식] · 시 료 채 취 내 역 서",
+      "start": 321,
+      "end": 321,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "3",
+        "1"
+      ],
+      "heading": "[별지 제3의1호서식] · 시 료 채 취 내 역 서(야생조류)",
+      "start": 322,
+      "end": 322,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "4",
+        null
+      ],
+      "heading": "[별지 제4호서식] · 조류인플루엔자 발생농장 입식시험전 청소ㆍ소독 등 점검표",
+      "start": 323,
+      "end": 323,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "5",
+        null
+      ],
+      "heading": "[별지 제5호서식] · 조류인플루엔자 발생농장 입식시험 시험축 등 점검표",
+      "start": 324,
+      "end": 324,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "6",
+        null
+      ],
+      "heading": "[별지 제6호서식] · 조류인플루엔자 발생농장 입식시험 임상검사표(축사별)",
+      "start": 325,
+      "end": 325,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "7",
+        null
+      ],
+      "heading": "[별지 제7호서식]",
+      "start": 326,
+      "end": 327,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "8",
+        null
+      ],
+      "heading": "[별지 제8호서식] · 가축거래기록대장 (가금공급농가 및 판매소)",
+      "start": 328,
+      "end": 328,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "8",
+        "2"
+      ],
+      "heading": "[별지 제8호의2서식] · 가축거래기록대장 (가금 거래상인)",
+      "start": 329,
+      "end": 329,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "8",
+        "3"
+      ],
+      "heading": "[별지 제8호의3서식] · 식용란거래기록대장 (식용란수집판매업자)",
+      "start": 330,
+      "end": 330,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "9",
+        null
+      ],
+      "heading": "[별지 제9호서식] 소독필증 · 일련번호 :",
+      "start": 331,
+      "end": 331,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "9",
+        "1"
+      ],
+      "heading": "[별지 제9의1호서식] 가금 생축 운송차량 소독 확인증",
+      "start": 332,
+      "end": 332,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "10",
+        null
+      ],
+      "heading": "[별지 제10호서식] · 폐사율 및 산란율 기록 대장",
+      "start": 333,
+      "end": 333,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "11",
+        null
+      ],
+      "heading": "[별지 제11호서식] · 거점소독시설 소독실시기록부",
+      "start": 334,
+      "end": 334,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "11",
+        "1"
+      ],
+      "heading": "[별지 제11의1호서식] · 가금농장 통제초소 출입기록부",
+      "start": 335,
+      "end": 336,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "12",
+        null
+      ],
+      "heading": "[별지 제12호서식] · 백신접종팀 및 상하차반 등 외부인 가금농장 진입 전 신고접수 대장",
+      "start": 337,
+      "end": 337,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "13",
+        null
+      ],
+      "heading": "[별지 제13호서식] · 개인정보수집 및 활용동의서(살처분･사체처리 참여자 등)",
+      "start": 338,
+      "end": 338,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "14",
+        null
+      ],
+      "heading": "[별지 제14호서식] · 살처분 참여자에 대한 심리적･신체적 체크리스트",
+      "start": 339,
+      "end": 340,
+      "deleted": false
+    }
+  ],
+  "exclude": [
+    [
+      1,
+      8
+    ],
+    [
+      21,
+      21
+    ],
+    [
+      67,
+      67
+    ],
+    [
+      85,
+      85
+    ],
+    [
+      191,
+      192
+    ],
+    [
+      318,
+      318
+    ]
+  ],
+  "procedures": [
+    {
+      "intent": "reporting",
+      "start": 89,
+      "end": 95,
+      "anchor": "의심축 신고 및 의사환축 발생 시 조치사항",
+      "heading": "의심축 신고 및 의사환축 발생 시 조치사항"
+    },
+    {
+      "intent": "movement_release",
+      "start": 179,
+      "end": 181,
+      "anchor": "이동제한 해제 요령",
+      "heading": "이동제한 해제 요령"
+    },
+    {
+      "intent": "farm_disinfection",
+      "start": 158,
+      "end": 165,
+      "anchor": "발생농장 등의 청소",
+      "heading": "발생농장 등의 청소･세척 및 소독요령"
+    }
+  ],
+  "text_grid_pages": [
+    193,
+    194,
+    215
+  ],
+  "reading_headings": [
+    {
+      "page": 14,
+      "heading": "용어 정의",
+      "top": 110.72,
+      "topRatio": 0.14684421187002647,
+      "fontSize": 15.000750000000039,
+      "subsection": true
+    }
+  ],
+  "reading_table_bounds": {
+    "194": [
+      [
+        78.9,
+        163.3,
+        476,
+        641.3
+      ]
+    ]
+  }
+}

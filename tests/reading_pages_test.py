@@ -68,5 +68,15 @@ class ReadingPages(unittest.TestCase):
  def test_november_asf_running_titles_do_not_become_body_provisions(self):
   for n in [204,206,208]:
    p=self.page('7dc',n);self.assertFalse(any('아프리카돼지열병 긴급행동지침(SOP)'==l['text'].strip()for l in p['lines']),n);self.assertIn('긴급행동지침(SOP)',p['excluded'])
+ def test_revised_ai_equipment_keeps_last_row_and_empty_quantities(self):
+  table=next(b for b in self.page('72a',194)['blocks']if b['kind']=='table')
+  self.assertEqual(len(table['rows']),19)
+  pairs=[tuple(c['text']for c in row[:2])for row in table['rows']]
+  self.assertIn(('고무장화',''),pairs)
+  self.assertIn(('멸균튜브에 담긴 바이러스 수송배지(VTM)','20벌'),pairs)
+ def test_revised_ai_disinfection_program_retains_both_source_grids(self):
+  for n,rows in [(279,14),(280,12)]:
+   tables=[b for b in self.page('72a',n)['blocks']if b['kind']=='table']
+   self.assertEqual(len(tables),1);self.assertEqual(len(tables[0]['rows']),rows)
 if __name__=='__main__':unittest.main()
 

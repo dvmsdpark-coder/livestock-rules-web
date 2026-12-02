@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "source_sha256": "866989559dd97d54bf9b70b39402e2437aee8f09217275755a15dc8ca1587471",
+  "page_kinds": {
+    "1": "body",
+    "2": "body",
+    "3": "body",
+    "4": "body",
+    "5": "body",
+    "6": "body",
+    "7": "body",
+    "8": "body",
+    "9": "body",
+    "10": "body",
+    "11": "body",
+    "12": "body",
+    "13": "body",
+    "14": "body",
+    "15": "body",
+    "16": "body",
+    "17": "body",
+    "18": "table",
+    "19": "table",
+    "20": "table",
+    "21": "table",
+    "22": "table",
+    "23": "table",
+    "24": "table",
+    "25": "table",
+    "26": "table",
+    "27": "table",
+    "28": "table",
+    "29": "table",
+    "30": "table",
+    "31": "table",
+    "32": "table",
+    "33": "table",
+    "34": "table",
+    "35": "form",
+    "36": "form",
+    "37": "form",
+    "38": "form",
+    "39": "form",
+    "40": "form",
+    "41": "form",
+    "42": "form"
+  },
+  "annexes": [
+    {
+      "kind": "table",
+      "number": [
+        "1",
+        null
+      ],
+      "heading": "[별표 1] · 검사시료채취 준비물",
+      "start": 18,
+      "end": 18,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "2",
+        null
+      ],
+      "heading": "[별표 2] · 출입금지 표지판",
+      "start": 19,
+      "end": 19,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "3",
+        null
+      ],
+      "heading": "[별표 3] · 역학조사 관련 농장 등의 방역조치(제19조제4항 관련)",
+      "start": 20,
+      "end": 22,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "4",
+        null
+      ],
+      "heading": "[별표 4] · 입식시험 실시요령(제32조제1항 관련)",
+      "start": 23,
+      "end": 23,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "5",
+        null
+      ],
+      "heading": "[별표 5] · 아프리카돼지열병 지역별 위험도",
+      "start": 24,
+      "end": 24,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "6",
+        null
+      ],
+      "heading": "[별표 6] · 아프리카돼지열병 위기경보단계별 관계부처ㆍ기관 역할",
+      "start": 25,
+      "end": 28,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "7",
+        null
+      ],
+      "heading": "[별표 7] · 가축 등에 대한 일시 이동중지(Standstill) 조치 요령",
+      "start": 29,
+      "end": 33,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "8",
+        null
+      ],
+      "heading": "[별표 8] · 검사시료 채취 및 송부요령(제12조제1항 관련)",
+      "start": 34,
+      "end": 34,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "1",
+        null
+      ],
+      "heading": "[별지 제1호서식] · 아프리카돼지열병 의심축 신고서",
+      "start": 35,
+      "end": 35,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "2",
+        null
+      ],
+      "heading": "[별지 제2호서식] · 아프리카돼지열병 의사환축 발생신고서",
+      "start": 36,
+      "end": 37,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "3",
+        null
+      ],
+      "heading": "[별지 제3호서식] · 진단용 시료 채취 기록서",
+      "start": 38,
+      "end": 39,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "4",
+        null
+      ],
+      "heading": "[별지 제4호서식] 소독필증(제20조제4항 관련) · 일련번호 : 소독필증",
+      "start": 40,
+      "end": 40,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "5",
+        null
+      ],
+      "heading": "[별지 제5호서식] 병성감정의뢰서(제11조제3항 관련) · 접수번호 병 성 감 정 의 뢰 서 처리기간 18일",
+      "start": 41,
+      "end": 42,
+      "deleted": false
+    }
+  ],
+  "exclude": [],
+  "procedures": []
+}

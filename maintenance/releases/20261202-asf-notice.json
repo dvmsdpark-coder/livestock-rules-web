@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "status": "applied",
+  "id": "20261202-asf-notice",
+  "applied_at": "2026-12-02T14:11:02.203033+00:00",
+  "family": "asf-notice",
+  "before_sha256": "0a0c00fe1712746c6ab57cfea30b5780a3ab5ce2e2be00f6983d34f5c719e2f0",
+  "after_sha256": "866989559dd97d54bf9b70b39402e2437aee8f09217275755a15dc8ca1587471",
+  "from": "2026-11-18",
+  "checks_passed": true,
+  "review": {
+    "metadata": "표지의 고시번호와 시행일 대조. SOP는 파일명 기준일과 공식 시행일 구분.",
+    "boundaries": "표지·목차·장 간지 및 별지 목차 제외, 실제 별표·서식 범위 대조",
+    "conditions": "변경 조문 및 SOP 소독·이동제한·재입식 절차와 새 표 원문 대조"
+  }
+}

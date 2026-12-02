@@ -1,0 +1,319 @@
+{
+  "schema": 1,
+  "source_sha256": "9a0c1cc66742dfff3629fbfd4d82cdaa95459653e3c9e78f485242f6fbba4ea8",
+  "page_kinds": {
+    "1": "body",
+    "2": "body",
+    "3": "body",
+    "4": "body",
+    "5": "body",
+    "6": "body",
+    "7": "body",
+    "8": "body",
+    "9": "body",
+    "10": "body",
+    "11": "body",
+    "12": "body",
+    "13": "body",
+    "14": "body",
+    "15": "body",
+    "16": "body",
+    "17": "body",
+    "18": "body",
+    "19": "body",
+    "20": "body",
+    "21": "body",
+    "22": "body",
+    "23": "table",
+    "24": "table",
+    "25": "table",
+    "26": "table",
+    "27": "table",
+    "28": "table",
+    "29": "table",
+    "30": "table",
+    "31": "table",
+    "32": "table",
+    "33": "table",
+    "34": "table",
+    "35": "table",
+    "36": "table",
+    "37": "table",
+    "38": "table",
+    "39": "table",
+    "40": "table",
+    "41": "table",
+    "42": "table",
+    "43": "form",
+    "44": "form",
+    "45": "form",
+    "46": "form",
+    "47": "form",
+    "48": "form",
+    "49": "form",
+    "50": "form",
+    "51": "form",
+    "52": "form",
+    "53": "form",
+    "54": "form",
+    "55": "form",
+    "56": "form"
+  },
+  "annexes": [
+    {
+      "kind": "table",
+      "number": [
+        "1",
+        null
+      ],
+      "heading": "[별표 1] · 조류인플루엔자의 분류기준(제2조제1호 관련)",
+      "start": 23,
+      "end": 23,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "2",
+        null
+      ],
+      "heading": "[별표 2] · 초동방역팀 운영요령(제12조제6호 관련)",
+      "start": 24,
+      "end": 25,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "3",
+        null
+      ],
+      "heading": "[별표 3] · 검사시료채취 준비물(제13조 관련)",
+      "start": 26,
+      "end": 26,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "4",
+        null
+      ],
+      "heading": "[별표 4] · 출입금지 표지판(제18조 관련)",
+      "start": 27,
+      "end": 27,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "5",
+        null
+      ],
+      "heading": "[별표 5] · 역학조사 관련농장 등의 방역조치(제20조제4항 관련)",
+      "start": 28,
+      "end": 33,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "6",
+        null
+      ],
+      "heading": "[별표 6] · 도심지 방역실시요령(제24조제7항 관련)",
+      "start": 34,
+      "end": 35,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "7",
+        null
+      ],
+      "heading": "[별표 7] · 입식시험실시요령(제33조 관련)",
+      "start": 36,
+      "end": 38,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "8",
+        null
+      ],
+      "heading": "[별표 8] · 검사시료 채취 및 송부요령(제13조제1항제2호 관련)",
+      "start": 39,
+      "end": 39,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "9",
+        null
+      ],
+      "heading": "[별표 9] · 조류인플루엔자 위험도 평가 시 고려 사항(제2조제4호 관련)",
+      "start": 40,
+      "end": 40,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "10",
+        null
+      ],
+      "heading": "[별표 10] · 관리지역 및 보호지역 살처분 범위 결정 절차(제19조제1항 관련)",
+      "start": 41,
+      "end": 42,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "1",
+        null
+      ],
+      "heading": "[별지 제1호서식] · 조류인플루엔자 의사환축발생신고서",
+      "start": 43,
+      "end": 43,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "2",
+        null
+      ],
+      "heading": "[별지 제2호서식] · 현 지 조 사 표",
+      "start": 44,
+      "end": 44,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "3",
+        null
+      ],
+      "heading": "[별지 제3호서식] · 시 료 채 취 내 역 서",
+      "start": 45,
+      "end": 45,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "3",
+        "1"
+      ],
+      "heading": "[별지 제3의1호서식] · 시 료 채 취 내 역 서(야생조류)",
+      "start": 46,
+      "end": 46,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "4",
+        null
+      ],
+      "heading": "[별지 제4호서식] · 조류인플루엔자 발생농장 입식시험전 청소ㆍ소독 등 점검표",
+      "start": 47,
+      "end": 47,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "5",
+        null
+      ],
+      "heading": "[별지 제5호서식] · 조류인플루엔자 발생농장 입식시험 시험축 등 점검표",
+      "start": 48,
+      "end": 48,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "6",
+        null
+      ],
+      "heading": "[별지 제6호서식] · 조류인플루엔자 발생농장 입식시험 임상검사표(축사별)",
+      "start": 49,
+      "end": 49,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "7",
+        null
+      ],
+      "heading": "[별지 제7호서식]",
+      "start": 50,
+      "end": 51,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "8",
+        null
+      ],
+      "heading": "[별지 제8호서식] · 가축거래기록대장(가금공급농가 및 판매소)",
+      "start": 52,
+      "end": 52,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "8",
+        "2"
+      ],
+      "heading": "[별지 제8호의2서식] · 가축거래기록대장(가금 거래상인)",
+      "start": 53,
+      "end": 53,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "8",
+        "3"
+      ],
+      "heading": "[별지 제8호의3서식] · 식용란거래기록대장(식용란수집판매업자)",
+      "start": 54,
+      "end": 54,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "9",
+        null
+      ],
+      "heading": "[별지 제9호서식] · 일련번호 :",
+      "start": 55,
+      "end": 55,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "10",
+        null
+      ],
+      "heading": "[별지 제10호서식] · 폐사율 및 산란율 기록 대장",
+      "start": 56,
+      "end": 56,
+      "deleted": false
+    }
+  ],
+  "exclude": [],
+  "procedures": []
+}
