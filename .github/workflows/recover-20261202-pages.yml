@@ -1,0 +1,58 @@
+name: Recover verified December document publication
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  publish-verified:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Require unchanged source and successful original checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          source_commit=b8d0c5e4a6bc9e05e10f25e2f0a0bbed69605d27
+          test "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/46901836497 --jq .head_sha)" = "$source_commit"
+          git diff --exit-code "$source_commit" HEAD -- . ':!.github/workflows'
+          test "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/46901836497/jobs --jq '.jobs[] | select(.name == "test") | .conclusion')" = success
+          test "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/46901836497/jobs --jq '.jobs[] | select(.name == "deploy") | .steps[] | select(.name == "Render mobile annex images from verified source PDFs") | .conclusion')" = success
+          test "$(gh api repos/$GITHUB_REPOSITORY/actions/artifacts/15618890428 --jq '.expired')" = false
+      - uses: actions/download-artifact@v7
+        with:
+          artifact-ids: '15618890428'
+          run-id: '46901836497'
+          github-token: ${{ github.token }}
+          path: verified-download
+      - name: Unpack verified site and compare document catalog
+        run: |
+          mkdir verified-site
+          tar -xf verified-download/artifact.tar -C verified-site
+          cmp site/data/manifest.json verified-site/data/manifest.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v5
+        id: artifact
+        with:
+          path: verified-site
+      - name: Require uploaded artifact identity
+        env:
+          PAGES_ARTIFACT_ID: ${{ steps.artifact.outputs.artifact_id }}
+        run: test -n "$PAGES_ARTIFACT_ID"
+      - uses: actions/deploy-pages@v5
+        id: publish
