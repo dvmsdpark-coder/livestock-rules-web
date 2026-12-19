@@ -54,22 +54,53 @@ function locate(article,parts){
  return parsed.units.filter(u=>u.start<=start&&u.end>=end).sort((a,b)=>(a.end-a.start)-(b.end-b.start))[0]||null;
 }
 export function references(text,sourceDoc,corpus,audit=[]){return resolveLegalReferences(text,sourceDoc,corpus,{articleIn,legalUnits},audit);}
-export function delegationReferences(text,doc,target,corpus){
- if(doc.type!=='법률'||clean(doc.title)!=='가축전염병예방법')return [];
- const result=[];
- for(const m of text.matchAll(/(대통령령|농림축산식품부령)\s*으로\s*정(?:하(?:는|다|고|며|여야|도록)|한(?:다)?|할)/gu)){
-  const type=m[1]==='대통령령'?'시행령':'시행규칙';
-  const entries=corpus.filter(e=>e.doc.type===type&&clean(e.doc.title)===clean(doc.title)+type);
-  if(entries.length!==1)continue;
-  const [e]=entries,articles=activeArticles(e),candidates=[];
-  for(const a of target?.articleNumber?articles:[]){
-   const joined=a.parts.map(p=>p.text).join('\n');
-   const exact=references(joined,e.doc,corpus).find(r=>r.documentId===doc.id&&r.articleNumber===target.articleNumber&&(r.paragraph||null)===(target.paragraph||null)&&(r.item||null)===(target.item||null)&&squash(joined.slice(r.end,r.end+160)).includes(squash(m[0])));
-   if(exact)candidates.push(a.number);
+const delegationCache=new WeakMap();
+function subordinateCitations(doc,corpus){
+ let cache=delegationCache.get(corpus);
+ if(!cache){cache=new Map();delegationCache.set(corpus,cache);}
+ if(cache.has(doc.id))return cache.get(doc.id);
+ const citations=new Map();
+ for(const e of corpus.filter(e=>['시행령','시행규칙'].includes(e.doc.type)&&clean(e.doc.title)===clean(doc.title)+e.doc.type)){
+  for(const a of activeArticles(e)){
+   const text=a.parts.map(p=>p.text).join('\n');
+   for(const r of references(text,e.doc,corpus)){
+    if(r.documentId!==doc.id)continue;
+    const after=text.slice(r.end);
+    if(!/^\s*(?:(?:본문|단서|전단|후단)\s*)?(?:에\s*따[른라]|에서|의\s*규정에\s*따[른라])/u.test(after))continue;
+    const key=[e.doc.type,r.articleNumber,r.paragraph,r.item].join('|');
+    const list=citations.get(key)||[];
+    const quote=after.match(/^\s*(?:(?:본문|단서|전단|후단)\s*)?(?:에서(?:\s*말하는)?|에\s*따른)\s*[“"‘]([^”"’]+)[”"’]/u)?.[1];
+    list.push({documentId:e.doc.id,articleNumber:a.number,quote:quote||''});
+    citations.set(key,list);
+   }
   }
-  if(!articles.length)continue;
-  const articleNumber=candidates.length===1?candidates[0]:null;
-  result.push({documentId:e.doc.id,articleNumber,start:m.index,end:m.index+m[0].length,label:m[0],kind:'delegation'});
+ }
+ cache.set(doc.id,citations);return citations;
+}
+export function delegationReferences(text,doc,target,corpus){
+ if(!target?.articleNumber||doc.type!=='법률'||clean(doc.title)!=='가축전염병예방법')return [];
+ const result=[];
+ const phrases=[...text.matchAll(/(대통령령|농림축산식품부령)\s*으로\s*정(?:하(?:는|다|고|며|여야|도록)|한(?:다)?|할)/gu)];
+ if(!phrases.length)return result;
+ const units=target.wholeArticle?legalUnits({number:target.articleNumber,parts:[{text,page:1}]}).units:[];
+ const citations=subordinateCitations(doc,corpus);
+ for(const m of phrases){
+  const type=m[1]==='대통령령'?'시행령':'시행규칙';
+  const unit=units.filter(u=>m.index>=u.start&&m.index<u.end).at(-1);
+  const scope=unit||target;
+  const candidates=citations.get([type,target.articleNumber,scope.paragraph,scope.item].join('|'))||[];
+  const samePhraseCount=phrases.filter(other=>other[1]===m[1]&&(!unit||other.index>=unit.start&&other.index<unit.end)).length;
+  const context=squash(text.slice(unit?.start??0,unit?.end??text.length));
+  const position=squash(text.slice(unit?.start??0,m.index)).length;
+  const quoted=candidates.filter(c=>{
+   const quote=squash(c.quote),offset=quote.indexOf(squash(m[0]));
+   return offset>=0&&context.slice(position-offset,position-offset+quote.length)===quote;
+  });
+  const matches=quoted.length?quoted:samePhraseCount===1?candidates:[];
+  const unique=new Map(matches.map(c=>[c.documentId+'|'+c.articleNumber,c]));
+  if(unique.size!==1)continue;
+  const [{documentId,articleNumber}]=unique.values();
+  result.push({documentId,articleNumber,start:m.index,end:m.index+m[0].length,label:m[0],kind:'delegation'});
  }
  return result;
 }
@@ -180,7 +211,7 @@ export function presentResults(corpus,result,question){
   if(g.focus.length===1){g.locator=g.focus[0].label;if(g.target&&g.focus[0].paragraph!==undefined)g.target={...g.target,paragraph:g.focus[0].paragraph,item:g.focus[0].item};}
   g.needsContext=g.docType==='SOP'&&g.focus.some(u=>/(?:아래|다음)[^.]{0,45}(?:검사|절차)/u.test(u.parts.map(p=>p.text).join(' ').replace(/\s+/gu,' ')));
   if(g.annexExcerpt){const entry=corpus.find(e=>e.doc.id===g.documentId);g.fullParts=entry.index.pages.filter(p=>p.page>=g.page&&p.page<=(g.endPage||g.page)).map(p=>({...p,display:readable(p.text)}));}
-  g.fullParts=addRefs(g.fullParts,g.doc,corpus);
+  g.fullParts=addRefs(g.fullParts,g.doc,corpus,g.articleNumber?{articleNumber:g.articleNumber,wholeArticle:true}:null);
   g.primary=result.mode==='procedure'?g.docType==='SOP':result.mode==='zone'?g.match==='방역지역 정의 연결':true;
   if(result.mode==='topic')g.primary=g.topicPrimary;
   if(result.mode==='material')g.primary=g.materialPrimary;
@@ -210,6 +241,6 @@ export function articleDetail(corpus,target){
  }
  return {doc:entry.doc,number:article.number,title:article.title,target,scopeLabel:scope?.label||article.number,
   scope:scope?addRefs(scope.parts,entry.doc,corpus,target):[],
-  parts:addRefs(article.parts.map(p=>({page:p.page,text:p.text,display:p.display||readable(p.text)})),entry.doc,corpus),
+  parts:addRefs(article.parts.map(p=>({page:p.page,text:p.text,display:p.display||readable(p.text)})),entry.doc,corpus,{articleNumber:article.number,wholeArticle:true}),
   citations,scopeMissing:Boolean((target.paragraph||target.item)&&!scope)};
 }
