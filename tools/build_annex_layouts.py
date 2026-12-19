@@ -218,7 +218,7 @@ def page_layout(p,number,drawings,decorations=frozenset(),reviewed_crops=(),reco
  p.annex_images=images
  # Recover page-boundary grids from their original vertical rules, closing only
  # the clipped physical top/bottom. Cell divisions still come from source rules.
- edges=[e for e in merge_edges(p.edges,3,3,3,3) if abs(e['x1']-e['x0'])<1 and e['bottom']-e['top']>25]
+ edges=[e for e in merge_edges(p.edges,3,3,3,3) if abs(e['x1']-e['x0'])<1 and e['bottom']-e['top']>25 and p.bbox[0]<=e['x0']<=p.bbox[2] and p.bbox[1]<=e['top']<e['bottom']<=p.bbox[3]]
  groups=[]
  for e in sorted(edges,key=lambda e:e['top']):
   if groups and e['top']<=max(x['bottom'] for x in groups[-1])+3:groups[-1].append(e)
@@ -242,7 +242,7 @@ def page_layout(p,number,drawings,decorations=frozenset(),reviewed_crops=(),reco
   # Some PDFs draw outer vertical borders only in the header. Their repeated
   # horizontal row rules still provide the exact original left/right extent.
   rules=[e for e in p.edges if e.get('orientation')=='h' and e['x1']-e['x0']>20 and box[1]-2<=e['top']<=box[3]+2 and e['x0']<=box[2]+2 and e['x1']>=box[0]-2]
-  if rules:box=union([box,*[[e['x0'],max(box[1],e['top']),e['x1'],min(box[3],e['bottom'])] for e in rules]])
+  if rules:box=union([box,*[[max(p.bbox[0],e['x0']),max(box[1],e['top']),min(p.bbox[2],e['x1']),min(box[3],e['bottom'])] for e in rules]])
   if box[2]-box[0]<20:continue
   # Keep sub-point dash segments before joining, otherwise score rows disappear.
   tables=p.crop(box).find_tables({'explicit_horizontal_lines':[box[1],box[3]],'explicit_vertical_lines':[box[0],box[2]],'edge_min_length_prefilter':0})

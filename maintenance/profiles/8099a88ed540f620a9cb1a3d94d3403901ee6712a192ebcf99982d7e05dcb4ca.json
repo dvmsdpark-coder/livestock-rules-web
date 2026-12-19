@@ -1,0 +1,578 @@
+{
+  "schema": 1,
+  "source_sha256": "8099a88ed540f620a9cb1a3d94d3403901ee6712a192ebcf99982d7e05dcb4ca",
+  "page_kinds": {
+    "1": "body",
+    "2": "body",
+    "3": "body",
+    "4": "body",
+    "5": "body",
+    "6": "body",
+    "7": "body",
+    "8": "body",
+    "9": "body",
+    "10": "body",
+    "11": "body",
+    "12": "body",
+    "13": "body",
+    "14": "body",
+    "15": "body",
+    "16": "body",
+    "17": "body",
+    "18": "body",
+    "19": "body",
+    "20": "body",
+    "21": "body",
+    "22": "body",
+    "23": "body",
+    "24": "body",
+    "25": "body",
+    "26": "body",
+    "27": "body",
+    "28": "body",
+    "29": "body",
+    "30": "body",
+    "31": "body",
+    "32": "body",
+    "33": "body",
+    "34": "body",
+    "35": "body",
+    "36": "body",
+    "37": "body",
+    "38": "body",
+    "39": "body",
+    "40": "body",
+    "41": "body",
+    "42": "body",
+    "43": "body",
+    "44": "body",
+    "45": "body",
+    "46": "body",
+    "47": "body",
+    "48": "body",
+    "49": "body",
+    "50": "body",
+    "51": "body",
+    "52": "body",
+    "53": "body",
+    "54": "body",
+    "55": "body",
+    "56": "body",
+    "57": "body",
+    "58": "body",
+    "59": "body",
+    "60": "body",
+    "61": "body",
+    "62": "body",
+    "63": "body",
+    "64": "body",
+    "65": "body",
+    "66": "body",
+    "67": "body",
+    "68": "body",
+    "69": "body",
+    "70": "body",
+    "71": "body",
+    "72": "body",
+    "73": "body",
+    "74": "body",
+    "75": "body",
+    "76": "body",
+    "77": "body",
+    "78": "body",
+    "79": "body",
+    "80": "body",
+    "81": "body",
+    "82": "body",
+    "83": "body",
+    "84": "body",
+    "85": "body",
+    "86": "body",
+    "87": "body",
+    "88": "body",
+    "89": "body",
+    "90": "body",
+    "91": "body",
+    "92": "body",
+    "93": "table",
+    "94": "table",
+    "95": "table",
+    "96": "table",
+    "97": "table",
+    "98": "table",
+    "99": "table",
+    "100": "table",
+    "101": "table",
+    "102": "table",
+    "103": "table",
+    "104": "table",
+    "105": "table",
+    "106": "table",
+    "107": "table",
+    "108": "table",
+    "109": "table",
+    "110": "form",
+    "111": "form",
+    "112": "form",
+    "113": "form",
+    "114": "form",
+    "115": "form",
+    "116": "form"
+  },
+  "annexes": [
+    {
+      "kind": "table",
+      "number": [
+        "1",
+        null
+      ],
+      "heading": "[별표 1] · 초기검진 시 긴급방역용 용구",
+      "start": 93,
+      "end": 93,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "2",
+        null
+      ],
+      "heading": "[별표 2] · 검사 시료채취 준비물",
+      "start": 94,
+      "end": 94,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "3",
+        null
+      ],
+      "heading": "[별표 3] · 의심축 및 의사환축 발생농장 시료채취, 송부 및 진단 요령",
+      "start": 95,
+      "end": 98,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "4",
+        null
+      ],
+      "heading": "[별표 4] · 역학조사 관련농장 등의 방역조치",
+      "start": 99,
+      "end": 100,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "5",
+        null
+      ],
+      "heading": "[별표 5] · 소독제별 특성 및 사용요령",
+      "start": 101,
+      "end": 102,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "6",
+        null
+      ],
+      "heading": "[별표 6] · 발생농장(소‧염소) 위험도평가 요령",
+      "start": 103,
+      "end": 103,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "7",
+        null
+      ],
+      "heading": "[별표 7] · 전국 집유장 현황",
+      "start": 104,
+      "end": 105,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "8",
+        null
+      ],
+      "heading": "[별표 8] · 젖소농장 일제검사 절차",
+      "start": 106,
+      "end": 106,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "9",
+        null
+      ],
+      "heading": "[별표 9] · 고병원성조류인플루엔자 방역수칙 및 인체감염 예방 수칙(농가용)",
+      "start": 107,
+      "end": 107,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "10",
+        null
+      ],
+      "heading": "[별표 10] · 고병원성조류인플루엔자 인체감염 위험도 및 예방수칙(대국민용)",
+      "start": 108,
+      "end": 108,
+      "deleted": false
+    },
+    {
+      "kind": "table",
+      "number": [
+        "11",
+        null
+      ],
+      "heading": "[별표 11] · 포유동물 조류인플루엔자 전화예찰 요령",
+      "start": 109,
+      "end": 109,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "1",
+        null
+      ],
+      "heading": "[별지 제1호서식] · 포유동물 조류인플루엔자 의사환축 발생신고서",
+      "start": 110,
+      "end": 110,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "2",
+        null
+      ],
+      "heading": "[별지 제2호서식] · 현지조사표",
+      "start": 111,
+      "end": 111,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "3",
+        null
+      ],
+      "heading": "[별지 제3호서식] · 시료채취내역서",
+      "start": 112,
+      "end": 113,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "4",
+        null
+      ],
+      "heading": "[별지 제4호서식] · 축산차량 전담 거점소독시설 소독실시기록부",
+      "start": 114,
+      "end": 114,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "5",
+        null
+      ],
+      "heading": "[별지 제5호서식] · 소독필증",
+      "start": 115,
+      "end": 115,
+      "deleted": false
+    },
+    {
+      "kind": "form",
+      "number": [
+        "6",
+        null
+      ],
+      "heading": "[별지 제6호서식] · 집유차량 소독 확인증",
+      "start": 116,
+      "end": 116,
+      "deleted": false
+    }
+  ],
+  "exclude": [
+    [
+      1,
+      4
+    ]
+  ],
+  "procedures": [],
+  "reading_headings": [
+    {
+      "page": 5,
+      "heading": "Ⅰ. 인플루엔자 바이러스",
+      "top": 185.22,
+      "topRatio": 0.22023667063020222,
+      "fontSize": 15,
+      "subsection": true
+    },
+    {
+      "page": 5,
+      "heading": "Ⅱ. 병인체",
+      "top": 437.94,
+      "topRatio": 0.520736076099881,
+      "fontSize": 15,
+      "subsection": true
+    },
+    {
+      "page": 7,
+      "heading": "Ⅲ. 적용 동물",
+      "top": 556.02,
+      "topRatio": 0.6611403567181925,
+      "fontSize": 15,
+      "subsection": true
+    },
+    {
+      "page": 7,
+      "heading": "Ⅳ. 임상증상 및 부검소견",
+      "top": 668.34,
+      "topRatio": 0.79469564803805,
+      "fontSize": 15,
+      "subsection": true
+    },
+    {
+      "page": 9,
+      "heading": "Ⅴ. 진단",
+      "top": 533.22,
+      "topRatio": 0.6340297740784779,
+      "fontSize": 15,
+      "subsection": true
+    },
+    {
+      "page": 11,
+      "heading": "Ⅵ. 포유동물 조류인플루엔자 발생 현황",
+      "top": 87.66,
+      "topRatio": 0.10423191438763378,
+      "fontSize": 15,
+      "subsection": true
+    },
+    {
+      "page": 13,
+      "heading": "1  위기 경보 단계(관심) 및 주요 방역 조치사항",
+      "top": 124.38,
+      "topRatio": 0.1478949346016648,
+      "fontSize": 15,
+      "subsection": true
+    },
+    {
+      "page": 14,
+      "heading": "2  관심 단계 주요 방역 조치사항",
+      "top": 87.42,
+      "topRatio": 0.10394725326991686,
+      "fontSize": 15,
+      "subsection": true
+    },
+    {
+      "page": 20,
+      "heading": "3  포유류 가축·반려동물에 대한 예찰·검사 및 의심축 신고 강화",
+      "top": 87.42,
+      "topRatio": 0.10394725326991686,
+      "fontSize": 15,
+      "subsection": true
+    },
+    {
+      "page": 22,
+      "heading": "1 위기 경보 단계(주의/심각) 및 주요 방역 조치사항",
+      "top": 118.27,
+      "topRatio": 0.1406361474435196,
+      "fontSize": 15,
+      "subsection": true
+    },
+    {
+      "page": 25,
+      "heading": "2 의심축 신고 및 의사환축 발생 시 조치사항",
+      "top": 77.0,
+      "topRatio": 0.09155172413793104,
+      "fontSize": 15,
+      "subsection": true
+    },
+    {
+      "page": 32,
+      "heading": "3 의심축을 발견한 축산 및 관련 종사자의 조치",
+      "top": 86.96,
+      "topRatio": 0.10339476813317484,
+      "fontSize": 15,
+      "subsection": true
+    },
+    {
+      "page": 35,
+      "heading": "4 일시 이동중지(Standstill) 조치 요령",
+      "top": 77.0,
+      "topRatio": 0.09155172413793104,
+      "fontSize": 15,
+      "subsection": true
+    },
+    {
+      "page": 37,
+      "heading": "5 발생 확인 시 긴급 방역 조치사항",
+      "top": 77.0,
+      "topRatio": 0.09155172413793104,
+      "fontSize": 15,
+      "subsection": true
+    },
+    {
+      "page": 47,
+      "heading": "6 개, 고양이 등 반려동물에서 발생 시 방역조치",
+      "top": 77.0,
+      "topRatio": 0.09155172413793104,
+      "fontSize": 15,
+      "subsection": true
+    },
+    {
+      "page": 50,
+      "heading": "7 의심동물을 발견한 동물병원 및 보호소 등 반려동물 관련 종사자의 조치",
+      "top": 77.0,
+      "topRatio": 0.09155172413793104,
+      "fontSize": 15,
+      "subsection": true
+    },
+    {
+      "page": 52,
+      "heading": "8 역학조사 요령",
+      "top": 77.0,
+      "topRatio": 0.09155172413793104,
+      "fontSize": 15,
+      "subsection": true
+    },
+    {
+      "page": 58,
+      "heading": "9 발생농장 등 방역지역 방역요령",
+      "top": 77.0,
+      "topRatio": 0.09155172413793104,
+      "fontSize": 15,
+      "subsection": true
+    },
+    {
+      "page": 62,
+      "heading": "10 이동제한 요령",
+      "top": 77.0,
+      "topRatio": 0.09155172413793104,
+      "fontSize": 15,
+      "subsection": true
+    },
+    {
+      "page": 64,
+      "heading": "11 양성축(소·돼지·염소) 살처분 및 사체처리 요령",
+      "top": 81.08,
+      "topRatio": 0.09640309155766949,
+      "fontSize": 15,
+      "subsection": true
+    },
+    {
+      "page": 73,
+      "heading": "12 가축(젖소 등) 격리·치료 요령",
+      "top": 77.0,
+      "topRatio": 0.09155172413793104,
+      "fontSize": 15,
+      "subsection": true
+    },
+    {
+      "page": 74,
+      "heading": "13 반려동물(개·고양이) 격리·치료 요령",
+      "top": 77.0,
+      "topRatio": 0.09155172413793104,
+      "fontSize": 15,
+      "subsection": true
+    },
+    {
+      "page": 76,
+      "heading": "14 발생농장 등의 청소·세척 및 소독요령",
+      "top": 77.0,
+      "topRatio": 0.09155172413793104,
+      "fontSize": 15,
+      "subsection": true
+    },
+    {
+      "page": 78,
+      "heading": "15 이동통제초소 및 거점소독시설 운용요령",
+      "top": 77.0,
+      "topRatio": 0.09155172413793104,
+      "fontSize": 15,
+      "subsection": true
+    },
+    {
+      "page": 78,
+      "heading": "16 도축장 지정 및 도축검사 요령",
+      "top": 190.39,
+      "topRatio": 0.22639120095124848,
+      "fontSize": 15,
+      "subsection": true
+    },
+    {
+      "page": 80,
+      "heading": "17 사료 및 조사료 공급 요령",
+      "top": 77.0,
+      "topRatio": 0.09155172413793104,
+      "fontSize": 15,
+      "subsection": true
+    },
+    {
+      "page": 84,
+      "heading": "18 관리지역 내 가축분뇨 처리 요령",
+      "top": 77.0,
+      "topRatio": 0.09155172413793104,
+      "fontSize": 15,
+      "subsection": true
+    },
+    {
+      "page": 86,
+      "heading": "19 원유 처리 요령",
+      "top": 77.0,
+      "topRatio": 0.09155172413793104,
+      "fontSize": 15,
+      "subsection": true
+    },
+    {
+      "page": 89,
+      "heading": "20 이동제한 해제 요령",
+      "top": 77.0,
+      "topRatio": 0.09155172413793104,
+      "fontSize": 15,
+      "subsection": true
+    },
+    {
+      "page": 90,
+      "heading": "21 저병원성 조류인플루엔자 등의 방역조치",
+      "top": 77.0,
+      "topRatio": 0.09155172413793104,
+      "fontSize": 15,
+      "subsection": true
+    },
+    {
+      "page": 92,
+      "heading": "22 야생 포유동물에서 고병원성 조류인플루엔자 항원 검출 시 조치사항",
+      "top": 77.0,
+      "topRatio": 0.09155172413793104,
+      "fontSize": 15,
+      "subsection": true
+    }
+  ],
+  "reading_table_bounds": {
+    "94": [
+      [
+        98.8,
+        152.6,
+        496,
+        732.1
+      ]
+    ]
+  }
+}

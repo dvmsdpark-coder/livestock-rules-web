@@ -1,6 +1,6 @@
 import {activeArticles} from './provisions.js?v=20261202-1';
 import {actualAnnexes,annexReferences} from './annexes.js?v=20261202-1';
-import {sopIndex} from './sop-index.js?v=20261202-1';
+import {sopIndex} from './sop-index.js?v=mammal-sop-1';
 import {articleDetail,referencesForParts} from './evidence.js?v=20261202-1';
 import {annexUnits} from './annex-excerpts.js?v=20261202-1';
 export function contents(entry){

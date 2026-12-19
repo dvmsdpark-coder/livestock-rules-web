@@ -52,6 +52,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      actions: read
       pages: write
       id-token: write
     environment:
@@ -93,10 +94,21 @@ jobs:
         id: pages_artifact
         with:
           path: site
-      - name: Verify uploaded Pages artifact identity
+      - name: Wait for uploaded Pages artifact
         env:
           PAGES_ARTIFACT_ID: ${{ steps.pages_artifact.outputs.artifact_id }}
-        run: test -n "$PAGES_ARTIFACT_ID"
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test -n "$PAGES_ARTIFACT_ID"
+          for attempt in {1..12}; do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '.artifacts[] | select(.name == "github-pages" and .expired == false) | .id' | grep -Fxq "$PAGES_ARTIFACT_ID"; then
+              sleep 45
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
       - name: Publish GitHub Pages
         id: publish
         uses: actions/deploy-pages@v5

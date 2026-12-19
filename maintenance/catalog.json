@@ -144,6 +144,18 @@
         "data_sha256": "69c6241d9efc30d0101d2cae26e3f47e80221d381090a0c49072b77e180b833d",
         "from": "2026-11-13"
       }
+    },
+    {
+      "family": "mammal-ai-sop",
+      "title": "포유동물 조류인플루엔자 긴급행동지침(SOP)",
+      "type": "SOP",
+      "disease": "포유동물 AI",
+      "baseline": {
+        "id": "30ffb9b0-5980-56ae-b206-391838f1062a",
+        "sha256": "8099a88ed540f620a9cb1a3d94d3403901ee6712a192ebcf99982d7e05dcb4ca",
+        "data_sha256": "33b42bea6eac957cc3ce43bc9553927c952f283b038f50ea0d8ec99186781a4a",
+        "from": "2025-12-19"
+      }
     }
   ],
   "baseline_as_of": "2026-10-24"
