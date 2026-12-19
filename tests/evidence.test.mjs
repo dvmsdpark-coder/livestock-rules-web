@@ -15,6 +15,22 @@ test('full law text resolves delegation by the exact paragraph cited in subordin
  assert(links.some(r=>r.label.startsWith('농림축산식품부령')&&r.documentId===rule&&r.articleNumber==='제3조의3'));
  assert(links.every(r=>r.articleNumber));
 });
+test('delegation distinguishes the three disease classifications and restores reviewed rule provisions',()=>{
+ const c=corpus(), rule=c.find(e=>e.doc.type==='시행규칙').doc.id;
+ const detail=articleNumber=>articleDetail(c,{documentId:law.id,articleNumber});
+ const links=parts=>parts.flatMap(p=>p.references.filter(r=>r.kind==='delegation'&&r.documentId===rule));
+ const definition=detail('제2조').parts;
+ assert.equal(links(definition).filter(r=>r.articleNumber==='제2조').length,3);
+ for(const p of definition){
+  const text=p.display||p.text,first=text.indexOf('가. 제1종'),second=text.indexOf('나. 제2종');
+  if(first>=0&&second>first)assert(!links([p]).some(r=>r.start>=first&&r.start<second));
+ }
+ for(const [articleNumber,paragraph,destination] of [['제3조의3',2,'제3조의4'],['제4조',7,'제5조']]){
+  const scoped=articleDetail(c,{documentId:law.id,articleNumber,paragraph});
+  assert(links(scoped.scope).some(r=>r.articleNumber===destination));
+  assert(links(detail(articleNumber).parts).some(r=>r.articleNumber===destination));
+ }
+});
 test('definition has exact article/item locator and keeps the current article separate',()=>{
  const {v}=run('가축의 정의'),g=v.groups[0];assert.equal(g.locator,'제2조 제1호');assert.deepEqual(g.fullParts.map(p=>p.page),[4]);assert.equal(g.target.item,1);assert(!g.locator.includes('제1항'));
 });

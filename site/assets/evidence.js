@@ -55,24 +55,39 @@ function locate(article,parts){
 }
 export function references(text,sourceDoc,corpus,audit=[]){return resolveLegalReferences(text,sourceDoc,corpus,{articleIn,legalUnits},audit);}
 const delegationCache=new WeakMap();
+const verifiedRuleProvisions=[
+ // These provisions implement the delegation without repeating its paragraph number.
+ {law:'제3조의3',paragraph:2,rule:'제3조의4',title:'국가가축방역통합정보시스템의 구축ㆍ운영'},
+ {law:'제4조',paragraph:7,rule:'제5조',title:'심의회의 구성 및 운영'}
+];
+const delegationKey=(type,article,paragraph,item,subitem)=>[type,article,paragraph,item,subitem].join('|');
 function subordinateCitations(doc,corpus){
  let cache=delegationCache.get(corpus);
  if(!cache){cache=new Map();delegationCache.set(corpus,cache);}
  if(cache.has(doc.id))return cache.get(doc.id);
  const citations=new Map();
  for(const e of corpus.filter(e=>['시행령','시행규칙'].includes(e.doc.type)&&clean(e.doc.title)===clean(doc.title)+e.doc.type)){
-  for(const a of activeArticles(e)){
+  const articles=activeArticles(e);
+  for(const a of articles){
    const text=a.parts.map(p=>p.text).join('\n');
    for(const r of references(text,e.doc,corpus)){
     if(r.documentId!==doc.id)continue;
-    const after=text.slice(r.end);
+    let after=text.slice(r.end);
+    const subitem=r.item!=null?after.match(/^\s*([가-힣])\s*목/u):null;
+    if(subitem)after=after.slice(subitem[0].length);
+    after=after.replace(/^\s*각\s*(?:호|목)\s*외의\s*부분/u,'');
     if(!/^\s*(?:(?:본문|단서|전단|후단)\s*)?(?:에\s*따[른라]|에서|의\s*규정에\s*따[른라])/u.test(after))continue;
-    const key=[e.doc.type,r.articleNumber,r.paragraph,r.item].join('|');
+    const key=delegationKey(e.doc.type,r.articleNumber,r.paragraph,r.item,subitem?.[1]);
     const list=citations.get(key)||[];
     const quote=after.match(/^\s*(?:(?:본문|단서|전단|후단)\s*)?(?:에서(?:\s*말하는)?|에\s*따른)\s*[“"‘]([^”"’]+)[”"’]/u)?.[1];
     list.push({documentId:e.doc.id,articleNumber:a.number,quote:quote||''});
     citations.set(key,list);
    }
+  }
+  if(e.doc.type==='시행규칙')for(const row of verifiedRuleProvisions){
+   if(!articles.some(a=>a.number===row.rule&&clean(a.title)===clean(row.title)))continue;
+   const key=delegationKey(e.doc.type,row.law,row.paragraph);
+   if(!citations.has(key))citations.set(key,[{documentId:e.doc.id,articleNumber:row.rule,quote:''}]);
   }
  }
  cache.set(doc.id,citations);return citations;
@@ -80,27 +95,35 @@ function subordinateCitations(doc,corpus){
 export function delegationReferences(text,doc,target,corpus){
  if(!target?.articleNumber||doc.type!=='법률'||clean(doc.title)!=='가축전염병예방법')return [];
  const result=[];
- const phrases=[...text.matchAll(/(대통령령|농림축산식품부령)\s*으로\s*정(?:하(?:는|다|고|며|여야|도록)|한(?:다)?|할)/gu)];
+ const positions=[...text.matchAll(/\S/gu)].map(m=>m.index);
+ const phrases=[...squash(text).matchAll(/(대통령령|농림축산식품부령)으로정(?:하(?:는|다|고|며|여야|도록)|한(?:다)?|할)/gu)]
+  .map(m=>({word:m[1],compact:m[0],start:positions[m.index],end:positions[m.index+m[0].length-1]+1}));
  if(!phrases.length)return result;
  const units=target.wholeArticle?legalUnits({number:target.articleNumber,parts:[{text,page:1}]}).units:[];
  const citations=subordinateCitations(doc,corpus);
  for(const m of phrases){
-  const type=m[1]==='대통령령'?'시행령':'시행규칙';
-  const unit=units.filter(u=>m.index>=u.start&&m.index<u.end).at(-1);
+  const type=m.word==='대통령령'?'시행령':'시행규칙';
+  const unit=units.filter(u=>m.start>=u.start&&m.start<u.end).at(-1);
   const scope=unit||target;
-  const candidates=citations.get([type,target.articleNumber,scope.paragraph,scope.item].join('|'))||[];
-  const samePhraseCount=phrases.filter(other=>other[1]===m[1]&&(!unit||other.index>=unit.start&&other.index<unit.end)).length;
-  const context=squash(text.slice(unit?.start??0,unit?.end??text.length));
-  const position=squash(text.slice(unit?.start??0,m.index)).length;
+  const start=unit?.start??0,end=unit?.end??text.length;
+  const markers=scope.item==null?[]:[...text.slice(start,end).matchAll(/(?:^|\n)[ \t]*([가-하])\.[ \t]*(?=\S)/gu)];
+  const marker=markers.findLastIndex(mark=>start+mark.index<=m.start);
+  const subitem=markers[marker]?.[1];
+  const low=marker<0?start:start+markers[marker].index;
+  const high=markers[marker+1]?start+markers[marker+1].index:end;
+  const candidates=citations.get(delegationKey(type,target.articleNumber,scope.paragraph,scope.item,subitem))||[];
+  const samePhraseCount=phrases.filter(other=>other.word===m.word&&other.start>=low&&other.start<high).length;
+  const context=squash(text.slice(low,high));
+  const position=squash(text.slice(low,m.start)).length;
   const quoted=candidates.filter(c=>{
-   const quote=squash(c.quote),offset=quote.indexOf(squash(m[0]));
+   const quote=squash(c.quote),offset=quote.indexOf(m.compact);
    return offset>=0&&context.slice(position-offset,position-offset+quote.length)===quote;
   });
   const matches=quoted.length?quoted:samePhraseCount===1?candidates:[];
   const unique=new Map(matches.map(c=>[c.documentId+'|'+c.articleNumber,c]));
   if(unique.size!==1)continue;
   const [{documentId,articleNumber}]=unique.values();
-  result.push({documentId,articleNumber,start:m.index,end:m.index+m[0].length,label:m[0],kind:'delegation'});
+  result.push({documentId,articleNumber,start:m.start,end:m.end,label:text.slice(m.start,m.end),kind:'delegation'});
  }
  return result;
 }
