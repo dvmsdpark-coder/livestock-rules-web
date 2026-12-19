@@ -6,6 +6,14 @@ const base=m.documents.map(doc=>({doc,index:JSON.parse(fs.readFileSync(new URL(d
 const corpus=(date='2026-10-24')=>base.map(e=>({...e,asOf:date}));
 const run=(q,date='2026-10-24')=>{const c=corpus(date),r=search(c,q,{asOf:date,disease:'전체',type:'전체'});return {c,r,v:presentResults(c,r,q)};};
 const law=base.find(e=>e.doc.type==='법률').doc;
+test('full law text links both delegation phrases to the applicable subordinate legislation',()=>{
+ const c=corpus(), detail=articleDetail(c,{documentId:law.id,articleNumber:'제3조의2'});
+ const links=detail.parts.flatMap(p=>p.references).filter(r=>r.kind==='delegation');
+ for(const [word,type] of [['대통령령','시행령'],['농림축산식품부령','시행규칙']]){
+  const destination=c.find(e=>e.doc.type===type).doc.id;
+  assert(links.some(r=>r.label.startsWith(word)&&r.documentId===destination&&r.articleNumber===null));
+ }
+});
 test('definition has exact article/item locator and keeps the current article separate',()=>{
  const {v}=run('가축의 정의'),g=v.groups[0];assert.equal(g.locator,'제2조 제1호');assert.deepEqual(g.fullParts.map(p=>p.page),[4]);assert.equal(g.target.item,1);assert(!g.locator.includes('제1항'));
 });

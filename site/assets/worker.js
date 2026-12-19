@@ -1,7 +1,7 @@
 import {fulltextSearch} from './fulltext.js?v=20261202-1';
 import {eligible,search} from './search.js?v=mammal-sop-1';
-import {presentResults,articleDetail} from './evidence.js?v=20261202-1';
-import {contents,readerDetail} from './reader-model.js?v=mammal-sop-1';
+import {presentResults,articleDetail} from './evidence.js?v=delegation-1';
+import {contents,readerDetail} from './reader-model.js?v=delegation-1';
 const loading=new Map();
 async function load(doc){
  if(!loading.has(doc.id))loading.set(doc.id,(async()=>{

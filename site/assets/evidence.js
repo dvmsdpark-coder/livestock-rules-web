@@ -55,16 +55,21 @@ function locate(article,parts){
 }
 export function references(text,sourceDoc,corpus,audit=[]){return resolveLegalReferences(text,sourceDoc,corpus,{articleIn,legalUnits},audit);}
 export function delegationReferences(text,doc,target,corpus){
- if(!target?.articleNumber)return [];
+ if(doc.type!=='법률'||clean(doc.title)!=='가축전염병예방법')return [];
  const result=[];
- for(const m of text.matchAll(/대통령령으로\s*정하는|농림축산식품부령으로\s*정하는/gu)){
-  const type=m[0].startsWith('대통령령')?'시행령':'시행규칙',candidates=[];
-  for(const e of corpus.filter(e=>e.doc.type===type))for(const a of activeArticles(e)){
+ for(const m of text.matchAll(/(대통령령|농림축산식품부령)\s*으로\s*정(?:하(?:는|다|고|며|여야|도록)|한(?:다)?|할)/gu)){
+  const type=m[1]==='대통령령'?'시행령':'시행규칙';
+  const entries=corpus.filter(e=>e.doc.type===type&&clean(e.doc.title)===clean(doc.title)+type);
+  if(entries.length!==1)continue;
+  const [e]=entries,articles=activeArticles(e),candidates=[];
+  for(const a of target?.articleNumber?articles:[]){
    const joined=a.parts.map(p=>p.text).join('\n');
    const exact=references(joined,e.doc,corpus).find(r=>r.documentId===doc.id&&r.articleNumber===target.articleNumber&&(r.paragraph||null)===(target.paragraph||null)&&(r.item||null)===(target.item||null)&&squash(joined.slice(r.end,r.end+160)).includes(squash(m[0])));
-   if(exact&&!candidates.some(c=>c.documentId===e.doc.id&&c.articleNumber===a.number))candidates.push({documentId:e.doc.id,articleNumber:a.number});
+   if(exact)candidates.push(a.number);
   }
-  if(candidates.length===1)result.push({...candidates[0],start:m.index,end:m.index+m[0].length,label:m[0],kind:'delegation'});
+  if(!articles.length)continue;
+  const articleNumber=candidates.length===1?candidates[0]:null;
+  result.push({documentId:e.doc.id,articleNumber,start:m.index,end:m.index+m[0].length,label:m[0],kind:'delegation'});
  }
  return result;
 }
