@@ -58,7 +58,15 @@ const delegationCache=new WeakMap();
 const verifiedDelegationProvisions=[
  // Reviewed implementing provisions for indirect or competing citations.
  {law:'제3조의3',paragraph:2,article:'제3조의4',title:'국가가축방역통합정보시스템의 구축ㆍ운영'},
+ {law:'제3조의4',paragraph:7,article:'제3조의5',title:'중점방역관리지구 지정 등'},
  {law:'제4조',paragraph:7,article:'제5조',title:'심의회의 구성 및 운영'},
+ {law:'제5조',paragraph:2,type:'시행령',article:'제2조의3',title:'검역 및 방역 시설 설치ㆍ운영'},
+ {law:'제5조의2',paragraph:1,article:'제7조의5',title:'방역관리 책임자'},
+ {law:'제5조의2',paragraph:6,article:'제7조의5',title:'방역관리 책임자'},
+ {law:'제5조의3',paragraph:4,article:'제7조의9',title:'소독ㆍ방제의 기준 및 기록 등'},
+ {law:'제6조',paragraph:3,article:'제9조',title:'가축방역교육의 지원 등'},
+ {law:'제7조',paragraph:1,type:'시행령',article:'제3조',title:'가축방역관을 두는 기관 등'},
+ {law:'제9조의2',paragraph:2,type:'시행령',article:'제3조의2',title:'가축전염병기동방역기구의 설치 등'},
  {law:'제17조의3',paragraph:2,article:'제20조의5',title:'차량무선인식장치의 장착 등'},
  {law:'제22조',paragraph:2,type:'시행령',article:'제8조',title:'사체의 재활용 등'},
  {law:'제29조',paragraph:1,article:'제30조',title:'명예가축방역감시원의 위촉ㆍ임무 등'},
@@ -105,7 +113,7 @@ function subordinateCitations(doc,corpus){
   for(const row of verifiedDelegationProvisions){
    if(e.doc.type!==(row.type||'시행규칙')||!articles.some(a=>a.number===row.article&&clean(a.title)===clean(row.title)))continue;
    const key=delegationKey(e.doc.type,row.law,row.paragraph);
-   citations.set(key,[{documentId:e.doc.id,articleNumber:row.article,quote:''}]);
+   citations.set(key,[{documentId:e.doc.id,articleNumber:row.article,quote:'',reviewed:true}]);
   }
  }
  cache.set(doc.id,citations);return citations;
@@ -137,7 +145,7 @@ export function delegationReferences(text,doc,target,corpus){
    const quote=squash(c.quote),offset=quote.indexOf(m.compact);
    return offset>=0&&context.slice(position-offset,position-offset+quote.length)===quote;
   });
-  const matches=quoted.length?quoted:samePhraseCount===1?candidates:[];
+  const matches=quoted.length?quoted:samePhraseCount===1?candidates:candidates.filter(c=>c.reviewed);
   const unique=new Map(matches.map(c=>[c.documentId+'|'+c.articleNumber,c]));
   if(unique.size!==1)continue;
   const [{documentId,articleNumber}]=unique.values();

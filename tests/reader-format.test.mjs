@@ -1,5 +1,12 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {documentGroup,sourceBlocks} from '../site/assets/reader-format.js';
+import {documentGroup,sourceBlocks,legalDisplaySpacing} from '../site/assets/reader-format.js';
+test('legal text rejoins split words and separates whole-article amendment notes',()=>{
+ const text=legalDisplaySpacing('⑪ 요청할 수 있\n다. 이 경우 대\n통령령으로 정한다.\n[전문개정 2010. 4. 12.]');
+ assert.equal(text,'⑪ 요청할 수 있다. 이 경우 대통령령으로 정한다.\n[전문개정 2010. 4. 12.]');
+ const blocks=sourceBlocks(text,false,{mode:'legal',nativeLines:true});
+ assert.deepEqual(blocks.map(x=>x.kind),['clause','article-note']);
+ assert.equal(blocks[1].text,'[전문개정 2010. 4. 12.]');
+});
 test('category navigation distinguishes law, notices and SOP',()=>{for(const type of ['법률','시행령','시행규칙'])assert.equal(documentGroup({type}),'법령');assert.equal(documentGroup({type:'고시'}),'고시');assert.equal(documentGroup({type:'SOP'}),'SOP');});
 test('formatting preserves every original character and reference span while splitting legal clauses',()=>{const text='제10조(자격) ① 자격은 다음과 같다.\n1. 법 제8조제1항의 사람\n2. 관련 자격\n② 교육을 받아야 한다.';const b=sourceBlocks(text);assert.equal(b.map(x=>x.text).join(''),text);assert.equal(b.filter(x=>x.kind==='clause').length,2);assert.equal(b.filter(x=>x.kind==='item').length,2);const start=text.indexOf('제8조제1항');assert(b.some(x=>start>=x.start&&start+'제8조제1항'.length<=x.end));});
 test('SOP procedure hierarchy, bullets and notes retain exact PDF text',()=>{const text='Ⅲ. 발생 시 행동요령\n3.2 농림축산검역본부\n3.2.1 상황실 운영\n  - 연락체계 유지\n※ 세부 기준 확인\n  3.2.1.1 기관에 통보';const b=sourceBlocks(text,true);assert.equal(b.map(x=>x.text).join(''),text);assert(b.some(x=>x.kind==='heading'));assert.equal(b.filter(x=>x.kind==='step').length,3);assert(b.some(x=>x.kind==='bullet'));assert(b.some(x=>x.kind==='note'));});

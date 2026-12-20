@@ -2,13 +2,13 @@ import {nativePage,nativeSpacing,nativeReadingBlocks,remapNativeReferences} from
 import {maskPageFurniture} from './source-cleanup.js?v=20261202-1';
 import {literalRanges} from './fulltext.js?v=20261202-1';
 import {proseAnnex,previewPage,sectionPreview,annexLayouts,withoutAnnexHeading,joinedAnnexLayouts,annexProseText} from './annex-presentation.js?v=20261202-1';
-import {documentGroup,sourceBlocks} from './reader-format.js?v=20261202-1';
+import {documentGroup,sourceBlocks,legalDisplaySpacing} from './reader-format.js?v=delegation-6';
 const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
 const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 let readingData={documents:{}},annexData=null,previews=null,findId=0,findTerm='',findResults=[],findShown=0,findJump=false,findScopeTitle='';
 let manifest,documents=[],current,tab='articles',key='',serial=0,pending=0,loading=true,group='법령';
-const worker=new Worker(new URL('./worker.js?v=delegation-5',import.meta.url),{type:'module'});
+const worker=new Worker(new URL('./worker.js?v=delegation-6',import.meta.url),{type:'module'});
 const filters=()=>({asOf:$('readerDate').value,disease:'전체',type:'전체'});
 const disease=d=>({고병원성AI:'고병원성 AI(HPAI)',구제역:'구제역(FMD)',ASF:'아프리카돼지열병(ASF)',럼피스킨:'럼피스킨(LSD)',공통:'공통'}[d]||d);
 function address(id,k){const u=new URL(location.href);u.search='';u.hash=new URLSearchParams({doc:id,item:k,date:$('readerDate').value}).toString();return u.href;}
@@ -27,7 +27,7 @@ function partText(part,state={},layoutEdges=null){
   if(!block.text.trim())continue;
   const p=el(block.kind==='heading'?'h3':'p','source-text source-'+block.kind);
   if(block.noteChild)p.classList.add('source-note-child');
-  if(part.nativeLines&&state.mode!=='cell'&&(['numberDot','koreanDot','decimal'].includes(block.family)||block.marker==='□')&&block.text.trim().length<120&&!/[：:]/u.test(block.text)&&!/(?:[.!?。]|다)$/u.test(block.text.trim()))p.classList.add('source-section');
+  if(part.nativeLines&&(sop||state.mode==='annex')&&(['numberDot','koreanDot','decimal'].includes(block.family)||block.marker==='□')&&block.text.trim().length<120&&!/[：:]/u.test(block.text)&&!/(?:[.!?。]|다)$/u.test(block.text.trim()))p.classList.add('source-section');
   if(repeatCell&&!block.marker)p.classList.add('source-repeated-lines');
   let body=p,at=block.start;
   if(block.marker){p.classList.add('outline-row');p.dataset.depth=String(block.depth);p.style.setProperty('--outline-depth',block.depth);p.append(el('span','outline-marker',text.slice(at,block.markerEnd)));body=el('span','outline-copy');p.append(body);at=block.markerEnd;}
@@ -38,7 +38,7 @@ function partText(part,state={},layoutEdges=null){
  }
  return container;
 }
-function renderParts(parts,root,state={}){for(let p of parts){if(current.doc.type!=='SOP'&&!p.nativeLines){const native=nativeSpacing(p,nativePage(readingData,current.doc,p.page));if(native)p={...layoutPart(native,p),nativeLines:true};}let s=root.lastElementChild;if(!s?.classList.contains('source-part')||s.dataset.page!==String(p.page)){s=el('section','source-part');s.dataset.page=String(p.page);s.append(external('PDF '+p.page+'쪽 ↗',pdf(current.doc,p.page)));root.append(s);}s.append(partText(p,state));}}
+function renderParts(parts,root,state={}){for(let p of parts){if(current.doc.type!=='SOP'&&!p.nativeLines){const native=nativeSpacing(p,nativePage(readingData,current.doc,p.page));const text=native||p.display||p.text;const normalized=tab==='articles'?legalDisplaySpacing(text):text;if(native||normalized!==text)p={...layoutPart(normalized,p),nativeLines:Boolean(native)};}let s=root.lastElementChild;if(!s?.classList.contains('source-part')||s.dataset.page!==String(p.page)){s=el('section','source-part');s.dataset.page=String(p.page);s.append(external('PDF '+p.page+'쪽 ↗',pdf(current.doc,p.page)));root.append(s);}s.append(partText(p,state));}}
 function renderDocumentChoices(){const root=$('documentChoices');root.replaceChildren();for(const b of document.querySelectorAll('[data-group]')){b.setAttribute('aria-pressed',String(b.dataset.group===group));b.disabled=loading;}for(const {doc} of available()){const a=internal(doc.title,doc.id,null);a.className='document-choice';a.append(el('small','',doc.type==='SOP'?disease(doc.disease):doc.version));if(doc.id===current?.doc.id)a.setAttribute('aria-current','page');root.append(a);}}
 function sendCatalogue(){if(!manifest||!/^\d{4}-\d{2}-\d{2}$/u.test($('readerDate').value))return;loading=true;findId++;findTerm='';findJump=false;$('fulltextSubmit').disabled=true;$('fulltextResults').replaceChildren();$('fulltextStatus').textContent='';for(const b of document.querySelectorAll('[data-group]'))b.disabled=true;$('readerBody').setAttribute('aria-busy','true');$('readerStatus').textContent='기준일에 맞는 문서와 목차를 불러오고 있습니다.';pending=++serial;worker.postMessage({id:pending,action:'catalogue',manifest,filters:filters()});}
 function available(){return documents.filter(d=>documentGroup(d.doc)===group);}

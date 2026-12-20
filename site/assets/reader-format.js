@@ -3,6 +3,11 @@ export const documentGroup=doc=>doc.type==='SOP'?'SOP':doc.type==='고시'?'고�
 const letters='가나다라마바사아자차카타파하거너더러머버서어저처커터퍼허고노도로모보소오조초코토포호';
 const order=['numberDot','koreanDot','numberClose','koreanClose','numberParen','koreanParen'];
 const token=new RegExp('(?:^|(?<=\\s))(?:(?<chapter>[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]+[.． ]+|제\\s*\\d+\\s*[장절]\\s*)|(?<decimal>\\d{1,2}(?:[.,]\\d{1,2})+\\.?)(?!\\d)|(?<numberParen>\\(\\d{1,2}\\))|(?<koreanParen>\\(['+letters+']\\))|(?<numberClose>\\d{1,2}\\))|(?<koreanClose>['+letters+']\\))|(?<numberDot>\\d{1,2}(?:의\\d{1,2})?\\.)(?!\\d)|(?<koreanDot>['+letters+']\\.)|(?<clause>[①-⑳])|(?<bullet>[-□○◦▷▶](?=[ \\t])|∙(?=\\S|[ \\t])|[ㆍ·](?=\\d|[^\\n]{1,24}[：:~～]))|(?<note>※|\\*{1,3}(?=[ \\t])))','gu');
+const wrappedDelegationTerm=new RegExp(['대통령령','농림축산식품부령'].map(word=>[...word].join('\\s*')).join('|'),'gu');
+export function legalDisplaySpacing(text){
+ return text.replace(wrappedDelegationTerm,term=>term.replace(/\s+/gu,''))
+  .replace(/(수\s*있)[ \t]*\n[ \t]*(?=다\.\s*이\s*경우)/gu,'$1');
+}
 export function sourceBlocks(text,sop=false,state={},protectedRanges=[]){
  const initialParenDepth=state.parenthesisDepth??0,parenDepth=s=>{let d=initialParenDepth;for(const c of s)if(c==='('||c==='（')d++;else if(c===')'||c==='）')d=Math.max(0,d-1);return d;};
  const dates=[...text.matchAll(/\d{4}\s*\.\s*\d{1,2}\s*\.\s*\d{1,2}\s*\.?/gu)].map(m=>({start:m.index,end:m.index+m[0].length}));
@@ -69,6 +74,7 @@ export function sourceBlocks(text,sop=false,state={},protectedRanges=[]){
   state.continuationDepth=depth;
   if(!['bullet','note'].includes(family))state.depth=depth;
  }
+ if(!sop&&state.mode==='legal')for(const note of text.matchAll(/\[(?:전문개정|본조신설|제목개정|본조개정|본조삭제|종전\s*제)[^\]]*\]/gu))cuts.set(note.index,{kind:'article-note',depth:0});
  state.parenthesisDepth=parenDepth(text);const entries=[...cuts].sort((a,b)=>a[0]-b[0]);
  return entries.map(([start,format],i)=>{const end=entries[i+1]?.[0]??text.length;return {start,end,...format,text:text.slice(start,end)};});
 }

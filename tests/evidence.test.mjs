@@ -6,6 +6,21 @@ const base=m.documents.map(doc=>({doc,index:JSON.parse(fs.readFileSync(new URL(d
 const corpus=(date='2026-10-24')=>base.map(e=>({...e,asOf:date}));
 const run=(q,date='2026-10-24')=>{const c=corpus(date),r=search(c,q,{asOf:date,disease:'전체',type:'전체'});return {c,r,v:presentResults(c,r,q)};};
 const law=base.find(e=>e.doc.type==='법률').doc;
+test('reviewed delegations cover each phrase in the specified paragraph',()=>{
+ const c=corpus('2026-12-20');
+ for(const [articleNumber,paragraph,type,destination,count] of [
+  ['제3조의4',7,'시행규칙','제3조의5',1],['제5조',2,'시행령','제2조의3',1],
+  ['제5조의2',1,'시행규칙','제7조의5',3],['제5조의2',6,'시행규칙','제7조의5',1],
+  ['제5조의3',4,'시행규칙','제7조의9',2],['제6조',3,'시행규칙','제9조',1],
+  ['제7조',1,'시행령','제3조',2],['제9조의2',2,'시행령','제3조의2',1]
+ ]){
+  const {scope}=articleDetail(c,{documentId:law.id,articleNumber,paragraph});
+  const links=scope.flatMap(p=>p.references).filter(r=>r.kind==='delegation');
+  assert.equal(links.length,count,articleNumber+' 제'+paragraph+'항');
+  const doc=c.find(e=>e.doc.type===type).doc;
+  assert(links.every(r=>r.documentId===doc.id&&r.articleNumber===destination));
+ }
+});
 test('delegation resolves split terms, grouped citations, and provisions implementing adjacent paragraphs',()=>{
  const c=corpus();
  for(const [articleNumber,paragraph,type,destination] of [
