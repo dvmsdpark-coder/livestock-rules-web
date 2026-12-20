@@ -55,10 +55,13 @@ function locate(article,parts){
 }
 export function references(text,sourceDoc,corpus,audit=[]){return resolveLegalReferences(text,sourceDoc,corpus,{articleIn,legalUnits},audit);}
 const delegationCache=new WeakMap();
-const verifiedRuleProvisions=[
+const verifiedDelegationProvisions=[
  // These provisions implement the delegation without repeating its paragraph number.
- {law:'제3조의3',paragraph:2,rule:'제3조의4',title:'국가가축방역통합정보시스템의 구축ㆍ운영'},
- {law:'제4조',paragraph:7,rule:'제5조',title:'심의회의 구성 및 운영'}
+ {law:'제3조의3',paragraph:2,article:'제3조의4',title:'국가가축방역통합정보시스템의 구축ㆍ운영'},
+ {law:'제4조',paragraph:7,article:'제5조',title:'심의회의 구성 및 운영'},
+ {law:'제29조',paragraph:1,article:'제30조',title:'명예가축방역감시원의 위촉ㆍ임무 등'},
+ {law:'제29조',paragraph:2,article:'제30조',title:'명예가축방역감시원의 위촉ㆍ임무 등'},
+ {law:'제48조의3',paragraph:5,type:'시행령',article:'제11조의5',title:'가축전염병 피해 보상금의 지급 신청 등'}
 ];
 const delegationKey=(type,article,paragraph,item,subitem)=>[type,article,paragraph,item,subitem].join('|');
 function subordinateCitations(doc,corpus){
@@ -70,12 +73,21 @@ function subordinateCitations(doc,corpus){
   const articles=activeArticles(e);
   for(const a of articles){
    const text=a.parts.map(p=>p.text).join('\n');
-   for(const r of references(text,e.doc,corpus)){
+   const refs=references(text,e.doc,corpus);
+   for(const [i,r] of refs.entries()){
     if(r.documentId!==doc.id)continue;
     let after=text.slice(r.end);
     const subitem=r.item!=null?after.match(/^\s*([가-힣])\s*목/u):null;
     if(subitem)after=after.slice(subitem[0].length);
     after=after.replace(/^\s*각\s*(?:호|목)\s*외의\s*부분/u,'');
+    // The governing words can follow the last citation in a list.
+    let end=r.end;
+    for(const next of refs.slice(i+1)){
+     if(next.documentId!==doc.id||!/^\s*(?:[,，ㆍ·]\s*|및\s*|또는\s*)+$/u.test(text.slice(end,next.start)))break;
+     end=next.end;
+    }
+    if(end!==r.end&&!subitem)after=text.slice(end);
+    after=after.replace(/^\s*(?:본문|단서|전단|후단)?\s*\([^()]{0,140}에서\s*준용하는\s*경우를\s*포함한다\)/u,'');
     if(!/^\s*(?:(?:본문|단서|전단|후단)\s*)?(?:에\s*따[른라]|에서|의\s*규정에\s*따[른라])/u.test(after))continue;
     const key=delegationKey(e.doc.type,r.articleNumber,r.paragraph,r.item,subitem?.[1]);
     const list=citations.get(key)||[];
@@ -84,10 +96,10 @@ function subordinateCitations(doc,corpus){
     citations.set(key,list);
    }
   }
-  if(e.doc.type==='시행규칙')for(const row of verifiedRuleProvisions){
-   if(!articles.some(a=>a.number===row.rule&&clean(a.title)===clean(row.title)))continue;
+  for(const row of verifiedDelegationProvisions){
+   if(e.doc.type!==(row.type||'시행규칙')||!articles.some(a=>a.number===row.article&&clean(a.title)===clean(row.title)))continue;
    const key=delegationKey(e.doc.type,row.law,row.paragraph);
-   if(!citations.has(key))citations.set(key,[{documentId:e.doc.id,articleNumber:row.rule,quote:''}]);
+   if(!citations.has(key))citations.set(key,[{documentId:e.doc.id,articleNumber:row.article,quote:''}]);
   }
  }
  cache.set(doc.id,citations);return citations;

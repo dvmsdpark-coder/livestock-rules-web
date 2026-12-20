@@ -6,6 +6,19 @@ const base=m.documents.map(doc=>({doc,index:JSON.parse(fs.readFileSync(new URL(d
 const corpus=(date='2026-10-24')=>base.map(e=>({...e,asOf:date}));
 const run=(q,date='2026-10-24')=>{const c=corpus(date),r=search(c,q,{asOf:date,disease:'전체',type:'전체'});return {c,r,v:presentResults(c,r,q)};};
 const law=base.find(e=>e.doc.type==='법률').doc;
+test('delegation resolves split terms, grouped citations, and provisions implementing adjacent paragraphs',()=>{
+ const c=corpus();
+ for(const [articleNumber,paragraph,type,destination] of [
+  ['제48조의3',5,'시행령','제11조의5'],['제21조',3,'시행규칙','제24조'],
+  ['제25조',1,'시행규칙','제20조'],['제29조',1,'시행규칙','제30조'],['제29조',2,'시행규칙','제30조']
+ ]){
+  const detail=articleDetail(c,{documentId:law.id,articleNumber,paragraph});
+  const docId=c.find(e=>e.doc.type===type).doc.id;
+  for(const parts of [detail.scope,detail.parts]){
+   assert(parts.some(p=>p.references.some(r=>r.kind==='delegation'&&r.documentId===docId&&r.articleNumber===destination)),articleNumber+' 제'+paragraph+'항');
+  }
+ }
+});
 test('full law text resolves delegation by the exact paragraph cited in subordinate legislation',()=>{
  const c=corpus(), detail=articleDetail(c,{documentId:law.id,articleNumber:'제3조의2'});
  const links=detail.parts.flatMap(p=>p.references).filter(r=>r.kind==='delegation');
