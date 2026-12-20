@@ -10,7 +10,9 @@ test('delegation resolves split terms, grouped citations, and provisions impleme
  const c=corpus();
  for(const [articleNumber,paragraph,type,destination] of [
   ['제48조의3',5,'시행령','제11조의5'],['제21조',3,'시행규칙','제24조'],
-  ['제25조',1,'시행규칙','제20조'],['제29조',1,'시행규칙','제30조'],['제29조',2,'시행규칙','제30조']
+  ['제25조',1,'시행규칙','제20조'],['제29조',1,'시행규칙','제30조'],['제29조',2,'시행규칙','제30조'],
+  ['제17조의3',2,'시행규칙','제20조의5'],['제22조',2,'시행령','제8조'],
+  ['제48조',1,'시행령','제11조'],['제50조',1,'시행령','제13조'],['제50조',2,'시행령','제13조']
  ]){
   const detail=articleDetail(c,{documentId:law.id,articleNumber,paragraph});
   const docId=c.find(e=>e.doc.type===type).doc.id;

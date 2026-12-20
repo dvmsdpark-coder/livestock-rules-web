@@ -56,12 +56,18 @@ function locate(article,parts){
 export function references(text,sourceDoc,corpus,audit=[]){return resolveLegalReferences(text,sourceDoc,corpus,{articleIn,legalUnits},audit);}
 const delegationCache=new WeakMap();
 const verifiedDelegationProvisions=[
- // These provisions implement the delegation without repeating its paragraph number.
+ // Reviewed implementing provisions for indirect or competing citations.
  {law:'제3조의3',paragraph:2,article:'제3조의4',title:'국가가축방역통합정보시스템의 구축ㆍ운영'},
  {law:'제4조',paragraph:7,article:'제5조',title:'심의회의 구성 및 운영'},
+ {law:'제17조의3',paragraph:2,article:'제20조의5',title:'차량무선인식장치의 장착 등'},
+ {law:'제22조',paragraph:2,type:'시행령',article:'제8조',title:'사체의 재활용 등'},
  {law:'제29조',paragraph:1,article:'제30조',title:'명예가축방역감시원의 위촉ㆍ임무 등'},
  {law:'제29조',paragraph:2,article:'제30조',title:'명예가축방역감시원의 위촉ㆍ임무 등'},
- {law:'제48조의3',paragraph:5,type:'시행령',article:'제11조의5',title:'가축전염병 피해 보상금의 지급 신청 등'}
+ {law:'제40조',article:'제41조',title:'검역증명서의 교부 등'},
+ {law:'제48조',paragraph:1,type:'시행령',article:'제11조',title:'보상금 등'},
+ {law:'제48조의3',paragraph:5,type:'시행령',article:'제11조의5',title:'가축전염병 피해 보상금의 지급 신청 등'},
+ {law:'제50조',paragraph:1,type:'시행령',article:'제13조',title:'비용의 지원'},
+ {law:'제50조',paragraph:2,type:'시행령',article:'제13조',title:'비용의 지원'}
 ];
 const delegationKey=(type,article,paragraph,item,subitem)=>[type,article,paragraph,item,subitem].join('|');
 function subordinateCitations(doc,corpus){
@@ -99,7 +105,7 @@ function subordinateCitations(doc,corpus){
   for(const row of verifiedDelegationProvisions){
    if(e.doc.type!==(row.type||'시행규칙')||!articles.some(a=>a.number===row.article&&clean(a.title)===clean(row.title)))continue;
    const key=delegationKey(e.doc.type,row.law,row.paragraph);
-   if(!citations.has(key))citations.set(key,[{documentId:e.doc.id,articleNumber:row.article,quote:''}]);
+   citations.set(key,[{documentId:e.doc.id,articleNumber:row.article,quote:''}]);
   }
  }
  cache.set(doc.id,citations);return citations;
