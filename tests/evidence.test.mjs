@@ -6,6 +6,24 @@ const base=m.documents.map(doc=>({doc,index:JSON.parse(fs.readFileSync(new URL(d
 const corpus=(date='2026-10-24')=>base.map(e=>({...e,asOf:date}));
 const run=(q,date='2026-10-24')=>{const c=corpus(date),r=search(c,q,{asOf:date,disease:'전체',type:'전체'});return {c,r,v:presentResults(c,r,q)};};
 const law=base.find(e=>e.doc.type==='법률').doc;
+test('specified delegation destinations are retained in phrase order in both reader and scoped views',()=>{
+ const c=corpus('2026-12-20');
+ for(const [articleNumber,paragraph,destinations] of [
+  ['제5조',12,['제7조의2']],['제16조',6,['제19조']],['제19조',1,['제22조','제22조의2','제22조의2','제22조의3']],
+  ['제19조의2',6,['제22조의5']],['제20조',3,['제23조','제23조']],['제23조',1,['제20조']],
+  ['제42조',2,['제42조']],['제42조',4,['제42조','제42조']],['제43조',6,['제20조']],
+  ['제46조',2,['제45조의2']],['제49조',3,['제12조']]
+ ]){
+  const detail=articleDetail(c,{documentId:law.id,articleNumber,paragraph});
+  const type=articleNumber==='제49조'?'시행령':'시행규칙';
+  const docId=c.find(e=>e.doc.type===type).doc.id;
+  const targets=parts=>parts.flatMap(p=>p.references.filter(r=>r.kind==='delegation').map(r=>[r.documentId,r.articleNumber]));
+  const expected=destinations.map(article=>[docId,article]);
+  assert.deepEqual(targets(detail.scope).filter(([id])=>id===docId),expected,articleNumber+' 제'+paragraph+'항');
+  const full=targets(detail.parts);
+  assert(full.some((_,i)=>JSON.stringify(full.slice(i,i+expected.length))===JSON.stringify(expected)),articleNumber+' 본문');
+ }
+});
 test('reviewed delegations cover each phrase in the specified paragraph',()=>{
  const c=corpus('2026-12-20');
  for(const [articleNumber,paragraph,type,destination,count] of [

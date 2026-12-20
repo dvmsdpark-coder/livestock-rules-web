@@ -62,6 +62,7 @@ const verifiedDelegationProvisions=[
  {law:'제3조의4',paragraph:7,article:'제3조의5',title:'중점방역관리지구 지정 등'},
  {law:'제4조',paragraph:7,article:'제5조',title:'심의회의 구성 및 운영'},
  {law:'제5조',paragraph:2,type:'시행령',article:'제2조의3',title:'검역 및 방역 시설 설치ㆍ운영'},
+ {law:'제5조',paragraph:12,article:'제7조의2',title:'외국인 근로자 고용 신고 등'},
  {law:'제5조의2',paragraph:1,article:'제7조의5',title:'방역관리 책임자'},
  {law:'제5조의2',paragraph:6,article:'제7조의5',title:'방역관리 책임자'},
  {law:'제5조의3',paragraph:4,article:'제7조의9',title:'소독ㆍ방제의 기준 및 기록 등'},
@@ -72,6 +73,7 @@ const verifiedDelegationProvisions=[
  {law:'제13조',paragraph:9,article:'제16조의2',title:'역학조사관의 지정 등'},
  {law:'제15조',paragraph:3,article:'제18조',title:'가축방역업무의 공동실시'},
  {law:'제15조의2',paragraph:2,article:'제18조의2',title:'가축의 입식 사전 신고'},
+ {law:'제16조',paragraph:6,article:'제19조',title:'검사증명서의 휴대 등'},
  {law:'제17조',paragraph:1,article:'제20조',title:'소독설비 및 실시 등'},
  {law:'제17조',paragraph:2,article:'제20조',title:'소독설비 및 실시 등'},
  {law:'제17조의2',paragraph:3,article:'제20조의2',title:'출입기록의 작성ㆍ보존 등'},
@@ -81,10 +83,18 @@ const verifiedDelegationProvisions=[
  {law:'제17조의3',paragraph:11,article:'제20조의4',title:'시설출입차량 등록증의 발급 등'},
  {law:'제17조의6',paragraph:1,article:'제20조의9',title:'가축의 소유자등의 방역기준'},
  {law:'제18조',paragraph:2,article:'제21조',title:'질병관리 등급기준 등'},
+ {law:'제19조',paragraph:1,ordered:[
+  ['제22조','격리 등의 명령'],
+  ['제22조의2','이동승인 신청'],
+  ['제22조의2','이동승인 신청']
+ ]},
  {law:'제19조',paragraph:7,type:'시행령',article:'제6조',title:'가축사육시설의 폐쇄명령 등'},
+ {law:'제19조의2',paragraph:6,article:'제22조의5',title:'일시 이동중지 명령'},
  {law:'제20조',paragraph:1,article:'제23조',title:'살처분 명령 등'},
+ {law:'제20조',paragraph:3,article:'제23조',title:'살처분 명령 등'},
  {law:'제21조',paragraph:1,article:'제24조',title:'도태의 권고 및 명령'},
  {law:'제22조',paragraph:2,type:'시행령',article:'제8조',title:'사체의 재활용 등'},
+ {law:'제23조',paragraph:1,article:'제20조',title:'소독설비 및 실시 등'},
  {law:'제29조',paragraph:1,article:'제30조',title:'명예가축방역감시원의 위촉ㆍ임무 등'},
  {law:'제29조',paragraph:2,article:'제30조',title:'명예가축방역감시원의 위촉ㆍ임무 등'},
  {law:'제31조',article:'제31조',title:'지정검역물'},
@@ -94,13 +104,18 @@ const verifiedDelegationProvisions=[
  {law:'제39조',paragraph:1,article:'제37조',title:'검역신청과 검역기준'},
  {law:'제40조',article:'제41조',title:'검역증명서의 교부 등'},
  {law:'제41조',paragraph:5,article:'제41조',title:'검역증명서의 교부 등'},
+ {law:'제42조',paragraph:2,article:'제42조',title:'검역시행장의 지정 등'},
+ {law:'제42조',paragraph:4,article:'제42조',title:'검역시행장의 지정 등'},
+ {law:'제43조',paragraph:6,article:'제20조',title:'소독설비 및 실시 등'},
  {law:'제46조',paragraph:1,article:'제45조의2',title:'수수료 적용대상 등'},
+ {law:'제46조',paragraph:2,article:'제45조의2',title:'수수료 적용대상 등'},
  {law:'제48조',paragraph:1,type:'시행령',article:'제11조',title:'보상금 등'},
  {law:'제48조',paragraph:3,type:'시행령',article:'제11조',title:'보상금 등'},
  {law:'제48조',paragraph:4,type:'시행령',article:'제11조',title:'보상금 등'},
  {law:'제48조',paragraph:7,type:'시행령',article:'제11조',title:'보상금 등'},
  {law:'제48조의2',paragraph:2,type:'시행령',article:'제11조의2',title:'폐업지원금의 지급 등'},
  {law:'제48조의3',paragraph:5,type:'시행령',article:'제11조의5',title:'가축전염병 피해 보상금의 지급 신청 등'},
+ {law:'제49조',paragraph:3,type:'시행령',article:'제12조',title:'생계안정비용 등'},
  {law:'제49조의2',paragraph:6,type:'시행령',article:'제12조의3',title:'심리적ㆍ정신적 치료'},
  {law:'제50조',paragraph:1,type:'시행령',article:'제13조',title:'비용의 지원'},
  {law:'제50조',paragraph:2,type:'시행령',article:'제13조',title:'비용의 지원'},
@@ -142,9 +157,10 @@ function subordinateCitations(doc,corpus){
    }
   }
   for(const row of verifiedDelegationProvisions){
-   if(e.doc.type!==(row.type||'시행규칙')||!articles.some(a=>a.number===row.article&&clean(a.title)===clean(row.title)))continue;
+   const destinations=row.ordered||[[row.article,row.title]];
+   if(e.doc.type!==(row.type||'시행규칙')||!destinations.every(([number,title])=>articles.some(a=>a.number===number&&clean(a.title)===clean(title))))continue;
    const key=delegationKey(e.doc.type,row.law,row.paragraph);
-   citations.set(key,[{documentId:e.doc.id,articleNumber:row.article,quote:'',reviewed:true}]);
+   citations.set(key,destinations.map(([articleNumber],i)=>({documentId:e.doc.id,articleNumber,quote:'',reviewed:true,order:row.ordered?i:null})));
   }
  }
  cache.set(doc.id,citations);return citations;
@@ -156,12 +172,12 @@ export function delegationReferences(text,doc,target,corpus){
  const phrases=[...squash(text).matchAll(/(대통령령|농림축산식품부령)으로정(?:하(?:는|다|고|며|여야|도록)|한(?:다)?|할)/gu)]
   .map(m=>({word:m[1],compact:m[0],start:positions[m.index],end:positions[m.index+m[0].length-1]+1}));
  if(!phrases.length)return result;
- const units=target.wholeArticle?legalUnits({number:target.articleNumber,parts:[{text,page:1}]}).units:[];
+ const units=target.wholeArticle||target.paragraph&&!target.item?legalUnits({number:target.articleNumber,parts:[{text,page:1}]}).units:[];
  const citations=subordinateCitations(doc,corpus);
  for(const m of phrases){
   const type=m.word==='대통령령'?'시행령':'시행규칙';
   const unit=units.filter(u=>m.start>=u.start&&m.start<u.end).at(-1);
-  const scope=unit||target;
+  const scope=unit?.paragraph==null&&!target.wholeArticle?target:unit||target;
   const start=unit?.start??0,end=unit?.end??text.length;
   const markers=scope.item==null?[]:[...text.slice(start,end).matchAll(/(?:^|\n)[ \t]*([가-하])\.[ \t]*(?=\S)/gu)];
   const marker=markers.findLastIndex(mark=>start+mark.index<=m.start);
@@ -169,14 +185,18 @@ export function delegationReferences(text,doc,target,corpus){
   const low=marker<0?start:start+markers[marker].index;
   const high=markers[marker+1]?start+markers[marker+1].index:end;
   const candidates=citations.get(delegationKey(type,target.articleNumber,scope.paragraph,scope.item,subitem))||[];
-  const samePhraseCount=phrases.filter(other=>other.word===m.word&&other.start>=low&&other.start<high).length;
+  const firstItem=unit&&!unit.item?units.find(u=>u.item&&u.paragraph===unit.paragraph):null;
+  const scopeEnd=firstItem?.start??high;
+  const scopePhrases=phrases.filter(other=>other.word===m.word&&other.start>=low&&other.start<scopeEnd);
   const context=squash(text.slice(low,high));
   const position=squash(text.slice(low,m.start)).length;
   const quoted=candidates.filter(c=>{
    const quote=squash(c.quote),offset=quote.indexOf(m.compact);
    return offset>=0&&context.slice(position-offset,position-offset+quote.length)===quote;
   });
-  const matches=quoted.length?quoted:samePhraseCount===1?candidates:candidates.filter(c=>c.reviewed);
+  const matches=candidates.some(c=>c.order!=null)
+   ?candidates.filter(c=>candidates.length===scopePhrases.length&&c.order===scopePhrases.indexOf(m))
+   :quoted.length?quoted:scopePhrases.length===1?candidates:candidates.filter(c=>c.reviewed);
   const unique=new Map(matches.map(c=>[c.documentId+'|'+c.articleNumber,c]));
   if(unique.size!==1)continue;
   const [{documentId,articleNumber}]=unique.values();
